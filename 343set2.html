@@ -1,0 +1,2633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>343Set 2.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+/* ════════════════════════════════════════════
+   343SET 2.0 — APPLE GLASS DESIGN SYSTEM
+════════════════════════════════════════════ */
+:root{
+  /* ── easing ── */
+  --spring: cubic-bezier(.34,1.56,.64,1);
+  --out:    cubic-bezier(.16,1,.3,1);
+  --in-out: cubic-bezier(.45,0,.55,1);
+  /* ── safe areas ── */
+  --safe-t: env(safe-area-inset-top,  0px);
+  --safe-b: env(safe-area-inset-bottom, 0px);
+  /* ── accent hues (JS overrides) ── */
+  --acc1-h: 22; --acc1-s: 100%; --acc1-l: 52%;
+  --acc2-h:168; --acc2-s:  65%; --acc2-l: 50%;
+  /* ── dynamic colors built from hues ── */
+  --c1:       hsl(var(--acc1-h), var(--acc1-s), var(--acc1-l));
+  --c1-l:     hsl(var(--acc1-h), calc(var(--acc1-s) - 5%), calc(var(--acc1-l) + 14%));
+  --c1-d:     hsla(var(--acc1-h), 80%, 55%, .2);
+  --c1-d2:    hsla(var(--acc1-h), 80%, 55%, .11);
+  --c1-glow:  hsla(var(--acc1-h), 100%, 60%, .38);
+  --c1-rgb:   255,122,69;
+  --c2:       hsl(var(--acc2-h), var(--acc2-s), var(--acc2-l));
+  --c2-l:     hsl(var(--acc2-h), calc(var(--acc2-s) - 5%), calc(var(--acc2-l) + 14%));
+  --c2-d:     hsla(var(--acc2-h), 60%, 55%, .2);
+  --c2-d2:    hsla(var(--acc2-h), 60%, 55%, .11);
+  --c2-glow:  hsla(var(--acc2-h), 65%, 60%, .32);
+  --c2-rgb:   47,205,182;
+  --flag:     hsl(4,100%,60%);--flag-d:hsla(4,100%,60%,.15);--flag-glow:hsla(4,100%,60%,.3);--flag-l:hsl(4,100%,72%);
+  /* ── font stacks ── */
+  --ff-sys:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Helvetica Neue', Helvetica, sans-serif;
+  --ff-round:-apple-system, BlinkMacSystemFont, 'SF Pro Rounded', 'Helvetica Neue Rounded', sans-serif;
+  --ff-serif: 'New York', 'Georgia', 'Times New Roman', serif;
+  --ff-mono: 'SF Mono', ui-monospace, 'Menlo', 'Courier New', monospace;
+  --ff-body: var(--ff-sys);
+  --ff-disp: var(--ff-sys);
+}
+
+/* ── LIGHT mode (default) ── */
+:root, [data-theme="light"]{
+  --bg:#F2F2F7; --bg2:#E5E5EA;
+  --glass:rgba(255,255,255,.82); --glass2:rgba(255,255,255,.62); --glass3:rgba(255,255,255,.40);
+  --edge:rgba(0,0,0,.10); --edge2:rgba(0,0,0,.07); --edge3:rgba(0,0,0,.04);
+  --text:rgba(0,0,0,.90); --text2:rgba(0,0,0,.60); --text3:rgba(0,0,0,.38);
+  --text4:rgba(0,0,0,.24); --text5:rgba(0,0,0,.12);
+  --sep:rgba(60,60,67,.18); --fill:rgba(120,120,128,.14); --fill2:rgba(120,120,128,.09);
+  --card-bg:rgba(255,255,255,.92); --input-bg:rgba(118,118,128,.14);
+  --ambient1:rgba(255,122,69,.06); --ambient2:rgba(47,205,182,.05);
+  color-scheme:light;
+}
+/* ── DARK mode ── */
+[data-theme="dark"]{
+  --bg:#1C1C1E; --bg2:#2C2C2E;
+  --glass:rgba(44,44,46,.88); --glass2:rgba(44,44,46,.68); --glass3:rgba(44,44,46,.42);
+  --edge:rgba(255,255,255,.11); --edge2:rgba(255,255,255,.07); --edge3:rgba(255,255,255,.04);
+  --text:rgba(255,255,255,.92); --text2:rgba(255,255,255,.62); --text3:rgba(255,255,255,.38);
+  --text4:rgba(255,255,255,.22); --text5:rgba(255,255,255,.11);
+  --sep:rgba(84,84,88,.6); --fill:rgba(118,118,128,.26); --fill2:rgba(118,118,128,.16);
+  --card-bg:rgba(28,28,30,.96); --input-bg:rgba(118,118,128,.26);
+  --ambient1:rgba(255,122,69,.08); --ambient2:rgba(47,205,182,.06);
+  color-scheme:dark;
+}
+/* ── Condensed density ── */
+.condensed{ font-size:13px; }
+.condensed .sr-card-subject{ font-size:38px; }
+.condensed .progress-stat-num{ font-size:26px; }
+.condensed .progress-block,.condensed .shots-collapse{ border-radius:18px; }
+.condensed .shot-row{ padding:8px 12px; border-radius:12px; }
+.condensed .g-entry-block{ padding:14px; border-radius:18px; }
+
+/* ── reset ── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:var(--ff-body);font-size:15px;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  overscroll-behavior:none;
+  transition:background .25s, color .25s;
+}
+/* Ambient gradient */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 75% 55% at 18% 8%,  var(--ambient1) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 45% at 82% 85%,  var(--ambient2) 0%, transparent 60%);
+}
+[data-theme="light"] body::after{ display:none; }
+[data-theme="dark"]  body::before{ opacity:.9; }
+
+/* ── app shell ── */
+#app{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;}
+
+/* ══════════════════════════════════════════
+   SCREEN SYSTEM
+══════════════════════════════════════════ */
+.screen{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  padding-top:var(--safe-t);overflow:hidden;
+  pointer-events:none;opacity:0;transform:translateY(20px);
+  transition:opacity .32s var(--out), transform .32s var(--out);z-index:2;
+}
+.screen.active{pointer-events:auto;opacity:1;transform:translateY(0);}
+.screen.slide-up{transform:translateY(100%);}
+.screen.slide-up.active{transform:translateY(0);transition:opacity .35s var(--out),transform .35s var(--out);}
+
+/* ══════════════════════════════════════════
+   BLANK STATE
+══════════════════════════════════════════ */
+#screen-blank{justify-content:flex-end;align-items:stretch;}
+.blank-bg{display:none;}
+.blank-wordmark{
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-65%);text-align:center;user-select:none;
+}
+.blank-343{
+  font-family:var(--ff-disp);font-size:clamp(80px,20vw,128px);
+  font-weight:700;letter-spacing:-3px;line-height:1;color:var(--text);
+}
+.blank-set{
+  font-family:var(--ff-disp);font-size:clamp(80px,20vw,128px);
+  font-weight:700;letter-spacing:-3px;
+  color:var(--c1);
+}
+[data-theme="dark"] .blank-set{
+  background:linear-gradient(135deg,var(--c1),var(--c1-l));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.blank-sub{
+  font-family:var(--ff-mono);font-size:10px;letter-spacing:4px;
+  text-transform:uppercase;color:var(--text4);margin-top:16px;
+}
+.blank-sliders{
+  padding:0 20px calc(var(--safe-b) + 36px);
+  display:flex;flex-direction:column;gap:10px;
+}
+.blank-or{
+  font-family:var(--ff-sys);font-size:12px;font-weight:400;
+  color:var(--text4);text-align:center;padding:2px 0;
+}
+
+/* ══════════════════════════════════════════
+   HSLIDER — pill
+══════════════════════════════════════════ */
+.hslider{
+  --hl-color:var(--c1);
+  border-radius:999px;cursor:grab;touch-action:none;
+  user-select:none;-webkit-user-select:none;
+}
+.hslider-track{
+  position:relative;height:58px;
+  background:linear-gradient(135deg, var(--glass2), rgba(255,255,255,.04));
+  backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+  border:1px solid var(--edge);border-radius:999px;
+  display:flex;align-items:center;overflow:hidden;
+  transition:border-color .18s,box-shadow .18s;
+  box-shadow:0 1px 3px rgba(0,0,0,.06);
+  cursor:grab;
+}
+.hslider.dragging .hslider-track{
+  cursor:grabbing;
+  border-color:transparent;
+  box-shadow:0 0 0 2px var(--hl-color), 0 6px 24px rgba(0,0,0,.1), 0 0 32px hsla(var(--acc1-h),80%,60%,.15);
+}
+/* Gradient fill: accent → complementary */
+.hslider-fill{
+  position:absolute;left:0;top:0;bottom:0;width:0;opacity:0;
+  background:linear-gradient(90deg, var(--c1), var(--c2));
+  border-radius:999px;transition:none;
+}
+.hslider-thumb{
+  position:relative;z-index:2;
+  display:flex;align-items:center;gap:8px;
+  background:var(--card-bg);border:1px solid var(--edge);
+  border-radius:999px;padding:10px 18px;margin-left:5px;
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  transition:none;box-shadow:0 1px 8px rgba(0,0,0,.1);
+}
+.hslider.dragging .hslider-thumb{
+  background:linear-gradient(135deg, var(--c1), var(--c2));
+  border-color:transparent;
+  box-shadow:0 4px 20px var(--c1-glow),0 0 0 1px rgba(255,255,255,.15) inset;
+}
+.hslider-thumb svg{width:14px;height:14px;color:var(--text2);}
+.hslider.dragging .hslider-thumb svg{color:#fff;}
+.hslider-thumb-text{font-family:var(--ff-body);font-size:14px;font-weight:500;color:var(--text2);white-space:nowrap;}
+.hslider.dragging .hslider-thumb-text{color:#fff;}
+.hslider-name{
+  position:absolute;right:18px;
+  font-family:var(--ff-mono);font-size:10px;font-weight:500;
+  letter-spacing:1px;text-transform:uppercase;color:var(--text4);
+}
+.hslider.dragging .hslider-name{
+  background:linear-gradient(90deg, var(--c1), var(--c2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  opacity:1;
+}
+.hslider-arrows{position:absolute;right:58px;display:flex;gap:3px;align-items:center;}
+.hslider-arrows svg{opacity:.1;}
+.hslider.dragging .hslider-arrows svg:nth-child(1){opacity:.5;animation:arrPulse .45s 0s   infinite alternate;}
+.hslider.dragging .hslider-arrows svg:nth-child(2){opacity:.3;animation:arrPulse .45s .1s  infinite alternate;}
+.hslider.dragging .hslider-arrows svg:nth-child(3){opacity:.15;animation:arrPulse .45s .2s infinite alternate;}
+@keyframes arrPulse{from{opacity:.04;}to{opacity:.6;}}
+
+/* ── Variants — gradient backgrounds on tracks ── */
+.hslider.import-slider{--hl-color:var(--c2);}
+.hslider.import-slider .hslider-track{
+  background:linear-gradient(135deg, var(--c2-d2), rgba(var(--c1-rgb),.04));
+}
+.hslider.import-slider .hslider-fill{background:linear-gradient(90deg, var(--c2), var(--c1));}
+.hslider.import-slider .hslider-thumb{background:var(--c2-d);border-color:rgba(var(--c2-rgb),.25);}
+.hslider.import-slider .hslider-thumb svg,.hslider.import-slider .hslider-thumb-text{color:var(--c2);}
+.hslider.import-slider .hslider-name{color:var(--c2);opacity:.6;}
+.hslider.import-slider.dragging .hslider-thumb{background:linear-gradient(135deg,var(--c2),var(--c2-l));box-shadow:0 4px 20px var(--c2-glow);}
+.hslider.import-slider.dragging .hslider-track{box-shadow:0 0 0 2px var(--c2),0 6px 24px rgba(0,0,0,.1),0 0 32px var(--c2-glow);}
+
+.hslider.guerilla-slider{--hl-color:var(--c1);}
+.hslider.guerilla-slider .hslider-track{
+  background:linear-gradient(135deg, var(--c1-d2), rgba(var(--c2-rgb),.04));
+}
+.hslider.guerilla-slider .hslider-fill{background:linear-gradient(90deg, var(--c1), var(--c2));}
+.hslider.guerilla-slider .hslider-thumb{background:var(--c1-d);border-color:rgba(var(--c1-rgb),.25);}
+.hslider.guerilla-slider .hslider-thumb svg,.hslider.guerilla-slider .hslider-thumb-text{color:var(--c1);}
+.hslider.guerilla-slider .hslider-name{color:var(--c1);opacity:.6;}
+.hslider.guerilla-slider.dragging .hslider-thumb{background:linear-gradient(135deg,var(--c1),var(--c1-l));box-shadow:0 4px 20px var(--c1-glow);}
+
+.hslider.approve-slider{--hl-color:var(--c2);}
+.hslider.approve-slider .hslider-track{
+  height:66px;
+  background:linear-gradient(135deg, var(--c2-d), rgba(var(--c1-rgb),.07));
+  border-color:rgba(var(--c2-rgb),.2);
+}
+.hslider.approve-slider .hslider-fill{background:linear-gradient(90deg, var(--c2), var(--c2-l));}
+.hslider.approve-slider .hslider-thumb{
+  background:linear-gradient(135deg, var(--c2), var(--c2-l));
+  border-color:transparent;padding:14px 24px;
+  box-shadow:0 4px 20px var(--c2-glow),0 0 0 1px rgba(255,255,255,.15) inset;
+}
+.hslider.approve-slider .hslider-thumb svg,.hslider.approve-slider .hslider-thumb-text{color:#fff;}
+.hslider.approve-slider.dragging .hslider-track{box-shadow:0 0 0 2px var(--c2),0 6px 28px rgba(0,0,0,.1),0 0 40px var(--c2-glow);}
+
+.hslider.swipe-mode-slider{--hl-color:var(--c1);}
+.hslider.swipe-mode-slider .hslider-track{
+  height:70px;
+  background:linear-gradient(135deg, var(--c1-d), rgba(var(--c2-rgb),.07));
+  border-color:rgba(var(--c1-rgb),.2);
+}
+.hslider.swipe-mode-slider .hslider-fill{background:linear-gradient(90deg, var(--c1), var(--c2));}
+.hslider.swipe-mode-slider .hslider-thumb{
+  background:linear-gradient(135deg, var(--c1), var(--c1-l));
+  border-color:transparent;padding:14px 24px;
+  box-shadow:0 4px 24px var(--c1-glow),0 0 0 1px rgba(255,255,255,.18) inset;
+}
+.hslider.swipe-mode-slider .hslider-thumb svg,.hslider.swipe-mode-slider .hslider-thumb-text{color:#fff;}
+.hslider.swipe-mode-slider .hslider-name{font-family:var(--ff-body);font-size:14px;font-weight:500;letter-spacing:.2px;color:var(--c1);opacity:.7;text-transform:none;}
+.hslider.swipe-mode-slider.dragging .hslider-track{box-shadow:0 0 0 2px var(--c1),0 6px 28px rgba(0,0,0,.1),0 0 40px var(--c1-glow);}
+
+/* Blank state compact sliders */
+.blank-slider .hslider-track{ height:48px; }
+.hslider-thumb-icon{
+  width:38px;height:38px;
+  padding:0 !important;
+  justify-content:center;
+  margin-left:5px;
+  flex-shrink:0;
+}
+.hslider-thumb-icon svg{width:16px;height:16px;}
+
+/* ══════════════════════════════════════════
+   TOP BAR
+══════════════════════════════════════════ */
+.top-bar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:14px 20px 8px;flex-shrink:0;
+}
+.top-back{
+  width:32px;height:32px;background:var(--fill);border:none;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--c1);-webkit-tap-highlight-color:transparent;transition:all .15s;
+}
+.top-back:active{opacity:.6;}
+.top-back svg{width:18px;height:18px;}
+.top-title{font-family:var(--ff-body);font-size:17px;font-weight:600;color:var(--text);letter-spacing:-.3px;flex:1;text-align:center;}
+.top-action{font-family:var(--ff-body);font-size:15px;font-weight:500;color:var(--c1);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.top-action:active{opacity:.6;}
+
+/* ══════════════════════════════════════════
+   IMPORT SCREEN
+══════════════════════════════════════════ */
+#screen-import{background:transparent;}
+.import-body{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:6px 20px calc(var(--safe-b) + 86px);
+  display:flex;flex-direction:column;gap:12px;
+}
+.import-drop-zone{
+  background:var(--glass2);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);
+  border:1.5px dashed rgba(var(--c2-rgb),.35);border-radius:20px;
+  padding:28px 20px;text-align:center;cursor:pointer;
+  transition:all .18s;-webkit-tap-highlight-color:transparent;
+}
+.import-drop-zone:active,.import-drop-zone.drag-over{border-color:var(--c2);background:var(--c2-d2);}
+.import-drop-icon{font-size:32px;margin-bottom:8px;}
+.import-drop-title{font-family:var(--ff-body);font-size:16px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.import-drop-sub{font-family:var(--ff-mono);font-size:10px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;}
+.import-or{text-align:center;font-family:var(--ff-body);font-size:13px;color:var(--text4);display:flex;align-items:center;gap:12px;}
+.import-or::before,.import-or::after{content:'';flex:1;height:.5px;background:var(--sep);}
+.import-fmt-list{display:flex;flex-direction:column;gap:5px;}
+.import-fmt-row{background:var(--glass3);border:1px solid var(--edge3);border-radius:10px;padding:8px 13px;display:flex;align-items:center;gap:10px;}
+.import-fmt-tag{font-family:var(--ff-mono);font-size:8px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--c1);flex-shrink:0;min-width:26px;}
+.import-fmt-row code{font-family:var(--ff-mono);font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.import-textarea{
+  width:100%;background:var(--input-bg);border:1px solid var(--edge2);border-radius:14px;
+  color:var(--text);font-family:var(--ff-mono);font-size:11px;line-height:1.75;
+  padding:13px 14px;resize:none;min-height:150px;outline:none;
+  -webkit-user-select:text;user-select:text;caret-color:var(--c1);
+}
+.import-textarea:focus{border-color:var(--c1);}
+.import-textarea::placeholder{color:var(--text4);}
+.import-error{background:var(--flag-d);border:1px solid rgba(255,69,58,.3);border-radius:10px;padding:10px 13px;font-family:var(--ff-mono);font-size:11px;color:var(--flag);display:none;}
+.import-footer{position:absolute;bottom:0;left:0;right:0;padding:12px 20px calc(var(--safe-b)+12px);background:linear-gradient(to top,var(--bg) 60%,transparent);}
+
+/* ══════════════════════════════════════════
+   GUERILLA SCREEN
+══════════════════════════════════════════ */
+#screen-guerilla{background:transparent;}
+.guerilla-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 20px calc(var(--safe-b)+90px);display:flex;flex-direction:column;gap:10px;}
+.g-entry-block{background:var(--glass);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border:1px solid var(--edge);border-radius:20px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+.g-entry-row{display:flex;gap:10px;align-items:flex-start;}
+.g-label{font-family:var(--ff-mono);font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);margin-bottom:5px;}
+.g-input{width:100%;background:var(--input-bg);border:1px solid var(--edge2);border-radius:10px;color:var(--text);font-family:var(--ff-body);font-size:15px;padding:10px 12px;outline:none;-webkit-user-select:text;user-select:text;caret-color:var(--c1);transition:border-color .15s;}
+.g-input:focus{border-color:var(--c1);}
+.g-input::placeholder{color:var(--text4);}
+.g-input.mono{font-family:var(--ff-mono);font-size:13px;text-transform:uppercase;}
+.g-framing-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.g-chip{padding:6px 13px;background:var(--fill);border:none;border-radius:999px;font-family:var(--ff-mono);font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--text2);cursor:pointer;transition:all .12s;-webkit-tap-highlight-color:transparent;}
+.g-chip:active{transform:scale(.93);}
+.g-chip.on{background:var(--c1-d);color:var(--c1);}
+.g-add-btn{width:100%;background:var(--c1);border:none;border-radius:12px;height:46px;display:flex;align-items:center;justify-content:center;gap:7px;font-family:var(--ff-body);font-size:14px;font-weight:600;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;box-shadow:0 4px 14px var(--c1-glow);}
+.g-add-btn:active{transform:scale(.97);}
+.g-list-header{display:flex;align-items:center;justify-content:space-between;padding:2px 0 8px;}
+.g-list-title{font-family:var(--ff-mono);font-size:9px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text3);}
+.g-shot-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:.5px solid var(--sep);}
+.g-shot-item:last-child{border-bottom:none;}
+.g-shot-info{flex:1;min-width:0;}
+.g-shot-badge{display:flex;align-items:center;gap:6px;margin-bottom:3px;}
+.g-shot-framing{background:var(--fill);border:none;border-radius:5px;font-family:var(--ff-mono);font-size:9px;font-weight:600;letter-spacing:.3px;padding:1px 7px;color:var(--text2);}
+.g-shot-num{font-family:var(--ff-mono);font-size:10px;color:var(--text3);}
+.g-shot-desc{font-size:13px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.g-del-btn{width:30px;height:30px;background:var(--fill);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.g-del-btn:active{background:var(--flag-d);color:var(--flag);}
+.g-del-btn svg{width:12px;height:12px;}
+.g-empty{text-align:center;padding:36px 16px;font-family:var(--ff-body);font-size:14px;color:var(--text4);line-height:1.8;}
+.guerilla-footer{position:absolute;bottom:0;left:0;right:0;padding:12px 20px calc(var(--safe-b)+12px);background:linear-gradient(to top,var(--bg) 55%,transparent);display:flex;gap:8px;}
+
+/* ══════════════════════════════════════════
+   REVIEW SCREEN
+══════════════════════════════════════════ */
+#screen-review{background:transparent;}
+.review-controls{display:flex;align-items:center;justify-content:space-between;padding:4px 20px 8px;flex-shrink:0;}
+.review-count{font-family:var(--ff-body);font-size:13px;color:var(--text3);}
+.review-sel-btns{display:flex;gap:14px;}
+.review-sel-btn{font-family:var(--ff-body);font-size:15px;font-weight:400;cursor:pointer;color:var(--c1);-webkit-tap-highlight-color:transparent;}
+.review-sel-btn.muted{color:var(--text3);}
+.scene-filter-bar{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;padding:0 20px 10px;flex-shrink:0;}
+.scene-filter-bar::-webkit-scrollbar{display:none;}
+.scene-filter-chip{flex-shrink:0;padding:5px 14px;background:var(--fill);border:none;border-radius:999px;font-family:var(--ff-mono);font-size:10px;font-weight:600;letter-spacing:.3px;text-transform:uppercase;color:var(--text3);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.scene-filter-chip:active{transform:scale(.93);}
+.scene-filter-chip.active{background:var(--c1-d);color:var(--c1);}
+.scene-filter-chip.all-chip.active{background:var(--fill2);color:var(--text);}
+.review-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(var(--safe-b)+88px);}
+.shot-row{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--glass);border:.5px solid var(--edge2);border-radius:14px;margin-bottom:6px;transition:opacity .15s;box-shadow:0 1px 4px rgba(0,0,0,.04);}
+.shot-row.deselected{opacity:.3;}
+.shot-check{width:24px;height:24px;border-radius:50%;flex-shrink:0;border:1.5px solid var(--text4);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;-webkit-tap-highlight-color:transparent;}
+.shot-check.on{background:var(--c1);border-color:var(--c1);}
+.shot-check svg{width:12px;height:12px;stroke:#fff;display:none;}
+.shot-check.on svg{display:block;}
+.shot-info{flex:1;cursor:pointer;min-width:0;}
+.shot-info-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:2px;}
+.shot-scene{font-family:var(--ff-mono);font-size:10px;font-weight:600;color:var(--c1);}
+.shot-setup{font-family:var(--ff-mono);font-size:10px;font-weight:600;color:var(--c2);}
+.shot-framing{background:var(--fill);border:none;border-radius:4px;font-family:var(--ff-mono);font-size:9px;font-weight:700;letter-spacing:.2px;padding:1px 6px;color:var(--text2);}
+.shot-subject{font-weight:600;font-size:13px;color:var(--text);}
+.shot-desc{font-size:11px;color:var(--text3);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.shot-reorder{display:flex;flex-direction:column;gap:3px;flex-shrink:0;}
+.reorder-btn{width:26px;height:22px;background:var(--fill);border:none;border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text3);-webkit-tap-highlight-color:transparent;transition:all .12s;}
+.reorder-btn:active{background:var(--fill2);color:var(--text);}
+.reorder-btn.off{opacity:.15;pointer-events:none;}
+.reorder-btn svg{width:10px;height:10px;}
+.review-footer{position:absolute;bottom:0;left:0;right:0;padding:12px 20px calc(var(--safe-b)+12px);background:linear-gradient(to top,var(--bg) 65%,transparent);}
+
+/* ══════════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════════ */
+#screen-dashboard{background:transparent;}
+.dash-header{padding:18px 20px 10px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;}
+.dash-wordmark{font-family:var(--ff-body);font-size:28px;font-weight:700;letter-spacing:-.5px;color:var(--text);}
+.dash-wordmark span{color:var(--c1);}
+.dash-header-actions{display:flex;gap:10px;}
+.dash-icon-btn{width:34px;height:34px;background:var(--fill);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--c1);-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.dash-icon-btn:active{opacity:.6;}
+.dash-icon-btn svg{width:16px;height:16px;}
+.dash-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(var(--safe-b)+32px);display:flex;flex-direction:column;gap:10px;}
+/* Progress */
+.progress-block{background:var(--glass);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border:1px solid var(--edge);border-radius:22px;padding:20px;box-shadow:0 2px 16px rgba(0,0,0,.06);}
+.progress-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:14px;}
+.progress-title{font-family:var(--ff-body);font-size:18px;font-weight:600;color:var(--text);}
+.progress-frac{font-family:var(--ff-mono);font-size:14px;color:var(--text3);}
+.progress-frac .done{color:var(--c2);}
+.progress-bar-track{height:6px;background:var(--fill);border-radius:999px;overflow:hidden;margin-bottom:16px;}
+.progress-bar-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .7s var(--spring);}
+.progress-stats{display:flex;border-top:.5px solid var(--sep);padding-top:14px;}
+.progress-stat{flex:1;text-align:center;}
+.progress-stat-num{font-family:var(--ff-body);font-size:30px;font-weight:700;line-height:1;margin-bottom:3px;letter-spacing:-.5px;}
+.progress-stat-num.c2{color:var(--c2);}
+.progress-stat-num.c1{color:var(--c1);}
+.progress-stat-num.flag{color:var(--flag);}
+.progress-stat-label{font-family:var(--ff-body);font-size:11px;font-weight:400;color:var(--text3);}
+/* Shots collapse */
+.shots-collapse{background:var(--glass);backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);border:1px solid var(--edge);border-radius:20px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.05);}
+.shots-collapse-head{display:flex;align-items:center;gap:10px;padding:15px 16px;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.shots-collapse-title{font-family:var(--ff-body);font-size:16px;font-weight:600;flex:1;color:var(--text);}
+.shots-collapse-count{font-family:var(--ff-body);font-size:12px;color:var(--text3);}
+.shots-collapse-chevron{color:var(--text3);transition:transform .2s;}
+.shots-collapse-chevron svg{width:14px;height:14px;}
+.shots-collapse.open .shots-collapse-chevron{transform:rotate(90deg);}
+.shots-collapse-body{display:none;border-top:.5px solid var(--sep);}
+.shots-collapse.open .shots-collapse-body{display:block;}
+.shot-list-item{display:flex;align-items:center;gap:10px;padding:11px 16px;border-bottom:.5px solid var(--sep);cursor:pointer;transition:background .12s;}
+.shot-list-item:last-child{border-bottom:none;}
+.shot-list-item:active{background:var(--fill2);}
+.shot-list-status{width:20px;height:20px;border-radius:50%;background:var(--fill);border:.5px solid var(--sep);flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.shot-list-status.done{background:var(--c2-d);}
+.shot-list-status.hold{background:var(--flag-d);}
+.shot-list-status svg{width:9px;height:9px;stroke:currentColor;}
+.shot-list-status.done svg{stroke:var(--c2);}
+.shot-list-status.hold svg{stroke:var(--flag);}
+.shot-list-info{flex:1;min-width:0;}
+.shot-list-hed{font-family:var(--ff-mono);font-size:10px;color:var(--text3);margin-bottom:2px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.shot-list-hed .s{color:var(--c1);}
+.shot-list-hed .sh{color:var(--c2);}
+.shot-list-fr{background:var(--fill);border:none;border-radius:3px;font-size:8px;font-family:var(--ff-mono);font-weight:700;letter-spacing:.3px;padding:0 5px;color:var(--text3);}
+.shot-list-sub{font-size:13px;color:var(--text);font-weight:500;}
+.shot-list-desc{font-size:11px;color:var(--text3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+
+/* ══════════════════════════════════════════
+   SHOT RUNNER
+══════════════════════════════════════════ */
+#shot-runner{position:fixed;inset:0;z-index:300;background:var(--bg);display:flex;flex-direction:column;padding-top:var(--safe-t);}
+#shot-runner.hidden{display:none;}
+.sr-header{display:flex;align-items:center;gap:12px;padding:14px 20px 8px;flex-shrink:0;}
+.sr-close{width:32px;height:32px;background:var(--fill);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--c1);flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.sr-close:active{opacity:.6;}
+.sr-close svg{width:16px;height:16px;}
+.sr-progress-bar{flex:1;height:4px;background:var(--fill);border-radius:999px;overflow:hidden;}
+.sr-progress-fill{height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));border-radius:999px;transition:width .5s var(--spring);}
+.sr-count{font-family:var(--ff-mono);font-size:11px;color:var(--text3);flex-shrink:0;}
+.sr-hints{display:flex;justify-content:space-between;padding:0 20px 4px;flex-shrink:0;}
+.sr-hint{font-family:var(--ff-body);font-size:10px;color:var(--text4);display:flex;align-items:center;gap:4px;}
+.sr-card-zone{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 20px;position:relative;overflow:hidden;}
+.sr-card{
+  width:100%;max-width:430px;
+  background:var(--glass);
+  backdrop-filter:blur(32px) saturate(160%);-webkit-backdrop-filter:blur(32px) saturate(160%);
+  border:1px solid var(--edge);border-radius:28px;
+  padding:28px 24px;position:absolute;
+  touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform;
+  box-shadow:0 8px 40px rgba(0,0,0,.12),0 1px 0 rgba(255,255,255,.7) inset;
+}
+[data-theme="dark"] .sr-card{box-shadow:0 24px 80px rgba(0,0,0,.7),0 1px 0 rgba(255,255,255,.06) inset;}
+.sr-card.animating{transition:transform .3s var(--out),opacity .22s;}
+.sr-card-hold-fill{position:absolute;inset:0;border-radius:28px;pointer-events:none;background:rgba(255,69,58,.08);transform:scaleX(0);transform-origin:left center;}
+.sr-overlay{position:absolute;inset:0;border-radius:28px;display:flex;align-items:center;pointer-events:none;opacity:0;transition:opacity .08s;}
+.sr-overlay-done{background:rgba(var(--c2-rgb),.06);justify-content:flex-end;padding-right:24px;}
+.sr-overlay-hold{background:rgba(255,69,58,.06);justify-content:flex-start;padding-left:24px;}
+.sr-overlay-lbl{font-family:var(--ff-body);font-size:22px;font-weight:700;letter-spacing:-.3px;}
+.sr-overlay-done .sr-overlay-lbl{color:var(--c2);}
+.sr-overlay-hold .sr-overlay-lbl{color:var(--flag);}
+.sr-card.swiping-r .sr-overlay-done,.sr-card.swiping-l .sr-overlay-hold{opacity:1;}
+.sr-card-status-badge{position:absolute;top:14px;right:14px;font-family:var(--ff-body);font-size:11px;font-weight:500;padding:4px 12px;border-radius:999px;}
+.sr-card-status-badge.done{background:var(--c2-d);color:var(--c2);}
+.sr-card-status-badge.hold{background:var(--flag-d);color:var(--flag);}
+.sr-card-badge{font-family:var(--ff-mono);font-size:10px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:8px;display:flex;align-items:center;gap:7px;flex-wrap:wrap;}
+.sr-card-badge .sc{color:var(--c1);}
+.sr-card-badge .sh{color:var(--c2);}
+.sr-card-framing{background:var(--fill);border:none;border-radius:6px;font-family:var(--ff-mono);font-size:10px;font-weight:700;letter-spacing:.3px;padding:2px 8px;color:var(--text2);}
+.sr-card-subject{font-family:var(--ff-body);font-size:48px;font-weight:700;letter-spacing:-.5px;line-height:1;color:var(--text);margin-bottom:6px;}
+.sr-card-desc{font-family:var(--ff-body);font-size:16px;font-weight:400;color:var(--text2);margin-bottom:14px;line-height:1.4;}
+.sr-card-tags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px;}
+.sr-card-tag{font-family:var(--ff-mono);font-size:9px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;padding:3px 9px;background:var(--c1-d);border:none;color:var(--c1);border-radius:999px;}
+.sr-card-note{width:100%;background:var(--input-bg);border:none;border-radius:10px;color:var(--text);font-family:var(--ff-body);font-size:13px;line-height:1.5;padding:10px 12px;resize:none;min-height:50px;outline:none;-webkit-user-select:text;user-select:text;caret-color:var(--c1);}
+.sr-card-note::placeholder{color:var(--text4);}
+.sr-bottom-row{display:flex;align-items:center;gap:8px;padding:8px 20px calc(max(14px,var(--safe-b))+4px);flex-shrink:0;}
+.sr-nav-btn{width:44px;height:44px;background:var(--fill);border:none;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--c1);flex-shrink:0;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.sr-nav-btn:active{opacity:.6;}
+.sr-nav-btn.off{opacity:.15;pointer-events:none;}
+.sr-nav-btn svg{width:20px;height:20px;}
+.sr-tags-scroll{flex:1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;}
+.sr-tags-scroll::-webkit-scrollbar{display:none;}
+.sr-tag-btn{flex-shrink:0;padding:7px 14px;background:var(--fill);border:none;border-radius:999px;font-family:var(--ff-mono);font-size:10px;font-weight:600;letter-spacing:.2px;text-transform:uppercase;color:var(--text2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .12s;}
+.sr-tag-btn.on{background:var(--c1-d);color:var(--c1);}
+.sr-tag-btn:active{transform:scale(.92);}
+.sr-wrap-screen{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:24px;}
+.sr-wrap-icon{font-size:64px;margin-bottom:8px;}
+.sr-wrap-title{font-family:var(--ff-body);font-size:40px;font-weight:700;letter-spacing:-.5px;color:var(--c2);}
+.sr-wrap-sub{font-size:14px;color:var(--text2);text-align:center;line-height:1.7;margin-bottom:8px;}
+
+/* ══════════════════════════════════════════
+   HOLD REASON SHEET
+══════════════════════════════════════════ */
+#hold-reason-sheet{
+  position:fixed;bottom:0;left:0;right:0;z-index:400;
+  background:var(--bg);border-top:.5px solid var(--sep);border-radius:20px 20px 0 0;
+  padding:20px 20px calc(var(--safe-b)+20px);
+  transform:translateY(100%);transition:transform .35s var(--spring);
+  box-shadow:0 -4px 40px rgba(0,0,0,.12);
+}
+[data-theme="dark"] #hold-reason-sheet{background:var(--bg2);}
+#hold-reason-sheet.show{transform:translateY(0);}
+.hold-sheet-handle{width:36px;height:4px;background:var(--sep);border-radius:999px;margin:0 auto 18px;}
+.hold-sheet-title{font-family:var(--ff-body);font-size:20px;font-weight:600;color:var(--text);margin-bottom:14px;}
+.hold-reason-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.hold-chip{padding:9px 16px;background:var(--fill);border:none;border-radius:999px;font-family:var(--ff-body);font-size:14px;font-weight:400;color:var(--text2);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.hold-chip:active,.hold-chip.on{background:var(--flag-d);color:var(--flag);}
+.hold-input{width:100%;background:var(--input-bg);border:none;border-radius:12px;color:var(--text);font-family:var(--ff-body);font-size:15px;padding:12px 14px;outline:none;margin-bottom:14px;-webkit-user-select:text;user-select:text;caret-color:var(--c1);}
+.hold-input::placeholder{color:var(--text4);}
+.hold-confirm-btn{width:100%;background:var(--flag);border:none;border-radius:999px;height:52px;display:flex;align-items:center;justify-content:center;gap:8px;font-family:var(--ff-body);font-size:15px;font-weight:600;color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .15s;box-shadow:0 4px 20px var(--flag-glow);}
+.hold-confirm-btn:active{transform:scale(.97);}
+.hold-sheet-overlay{position:fixed;inset:0;background:rgba(0,0,0,.3);z-index:399;opacity:0;pointer-events:none;transition:opacity .3s;}
+.hold-sheet-overlay.show{opacity:1;pointer-events:auto;}
+
+/* ══════════════════════════════════════════
+   SETTINGS SHEET
+══════════════════════════════════════════ */
+#settings-sheet{
+  position:fixed;bottom:0;left:0;right:0;z-index:500;
+  background:var(--bg);border-radius:24px 24px 0 0;
+  max-height:92svh;display:flex;flex-direction:column;
+  transform:translateY(100%);transition:transform .38s var(--spring);
+  box-shadow:0 -4px 40px rgba(0,0,0,.15);
+}
+[data-theme="dark"] #settings-sheet{background:var(--bg2);}
+#settings-sheet.show{transform:translateY(0);}
+.settings-overlay{position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:499;opacity:0;pointer-events:none;transition:opacity .3s;}
+.settings-overlay.show{opacity:1;pointer-events:auto;}
+.settings-handle{width:36px;height:4px;background:var(--sep);border-radius:999px;margin:12px auto 4px;}
+.settings-header{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 8px;}
+.settings-title{font-family:var(--ff-body);font-size:17px;font-weight:600;color:var(--text);}
+.settings-done{font-family:var(--ff-body);font-size:15px;font-weight:600;color:var(--c1);cursor:pointer;-webkit-tap-highlight-color:transparent;}
+.settings-done:active{opacity:.6;}
+.settings-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:0 20px calc(var(--safe-b)+24px);}
+
+/* Settings grouped table (iOS style) */
+.settings-section-title{
+  font-family:var(--ff-mono);font-size:11px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);
+  padding:18px 6px 6px;
+}
+.settings-group{
+  background:var(--glass);
+  backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);
+  border:1px solid var(--edge);border-radius:14px;overflow:hidden;
+  box-shadow:0 1px 4px rgba(0,0,0,.04);
+  margin-bottom:4px;
+}
+.settings-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:13px 16px;border-bottom:.5px solid var(--sep);
+  min-height:48px;
+}
+.settings-row:last-child{border-bottom:none;}
+.settings-row-label{font-family:var(--ff-body);font-size:15px;font-weight:400;color:var(--text);}
+.settings-row-label.sub{font-size:13px;color:var(--text3);}
+.settings-row-right{display:flex;align-items:center;gap:10px;}
+
+/* iOS-style toggle */
+.ios-toggle{
+  width:50px;height:30px;border-radius:999px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+  position:relative;transition:background .25s;
+  background:var(--sep);flex-shrink:0;
+}
+.ios-toggle.on{background:var(--c1);}
+.ios-toggle-thumb{
+  position:absolute;top:3px;left:3px;
+  width:24px;height:24px;border-radius:50%;
+  background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.25);
+  transition:transform .25s var(--spring);
+}
+.ios-toggle.on .ios-toggle-thumb{transform:translateX(20px);}
+
+/* Color swatches */
+.color-swatches{display:flex;gap:8px;flex-wrap:wrap;}
+.color-swatch{
+  width:28px;height:28px;border-radius:50%;cursor:pointer;
+  transition:transform .15s;-webkit-tap-highlight-color:transparent;
+  position:relative;
+}
+.color-swatch:active{transform:scale(.88);}
+.color-swatch.selected::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid currentColor;
+}
+/* Font select */
+.font-options{display:flex;gap:6px;flex-wrap:wrap;}
+.font-opt{
+  padding:6px 14px;background:var(--fill);border:none;border-radius:999px;
+  font-size:13px;color:var(--text2);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:all .15s;
+}
+.font-opt:active{transform:scale(.93);}
+.font-opt.on{background:var(--c1-d);color:var(--c1);}
+
+/* Export buttons in settings */
+.settings-export-btn{
+  display:flex;align-items:center;gap:10px;padding:13px 16px;
+  border-bottom:.5px solid var(--sep);cursor:pointer;
+  -webkit-tap-highlight-color:transparent;transition:background .12s;
+}
+.settings-export-btn:last-child{border-bottom:none;}
+.settings-export-btn:active{background:var(--fill2);}
+.settings-export-icon{
+  width:32px;height:32px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;flex-shrink:0;
+}
+.settings-export-icon.pdf{background:linear-gradient(135deg,#FF453A,#FF6B6B);}
+.settings-export-icon.json{background:linear-gradient(135deg,var(--c2),var(--c2-l));}
+.settings-export-icon svg{width:16px;height:16px;}
+.settings-export-info{flex:1;}
+.settings-export-title{font-size:15px;font-weight:400;color:var(--text);margin-bottom:1px;}
+.settings-export-desc{font-family:var(--ff-mono);font-size:10px;color:var(--text3);}
+
+/* ══════════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:none;border-radius:999px;cursor:pointer;font-family:var(--ff-body);font-weight:600;-webkit-tap-highlight-color:transparent;transition:all .15s;}
+.btn:active{transform:scale(.97);}
+.btn-primary{background:var(--c1);color:#fff;font-size:15px;padding:0 24px;height:50px;box-shadow:0 4px 14px var(--c1-glow);}
+.btn-primary:active{box-shadow:0 2px 8px var(--c1-glow);}
+.btn-teal{background:var(--c2);color:#fff;font-size:15px;padding:0 24px;height:50px;box-shadow:0 4px 14px var(--c2-glow);}
+.btn-ghost{background:var(--fill);border:none;color:var(--text2);font-size:14px;padding:0 18px;height:44px;}
+.btn-ghost:active{opacity:.7;}
+.btn-full{width:100%;}
+.btn svg{width:14px;height:14px;}
+
+/* ══════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════ */
+#toast{position:fixed;bottom:calc(var(--safe-b)+24px);left:50%;transform:translateX(-50%) translateY(12px);background:var(--glass);backdrop-filter:blur(24px) saturate(150%);-webkit-backdrop-filter:blur(24px) saturate(150%);border:1px solid var(--edge);border-radius:999px;padding:10px 20px;font-family:var(--ff-body);font-size:13px;font-weight:500;color:var(--text);z-index:600;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s var(--spring);white-space:nowrap;box-shadow:0 4px 24px rgba(0,0,0,.1);}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+@media(max-width:375px){.sr-card-subject{font-size:38px;}.blank-343,.blank-set{font-size:80px;}}
+
+/* ══════════════════════════════════════════
+   SHOT RUNNER — THUMB SLIDER
+══════════════════════════════════════════ */
+.sr-thumb-track{
+  position:relative;
+  height:60px;
+  background:var(--fill);
+  border-radius:999px;
+  margin:16px 0 14px;
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;
+}
+.sr-thumb-track:active{cursor:grabbing;}
+/* fill bars */
+.sr-thumb-fill-r,.sr-thumb-fill-l{
+  position:absolute;top:0;bottom:0;
+  width:50%;opacity:0;border-radius:999px;
+  pointer-events:none;transition:none;
+}
+.sr-thumb-fill-r{right:0;background:linear-gradient(90deg,transparent,rgba(var(--c2-rgb),.35));}
+.sr-thumb-fill-l{left:0;background:linear-gradient(270deg,transparent,rgba(255,69,58,.3));}
+/* labels */
+.sr-thumb-lbl-l,.sr-thumb-lbl-r{
+  position:absolute;
+  font-family:var(--ff-body);font-size:12px;font-weight:600;
+  opacity:.35;transition:opacity .12s;pointer-events:none;
+  display:flex;align-items:center;gap:5px;
+}
+.sr-thumb-lbl-l{left:20px;color:var(--flag);}
+.sr-thumb-lbl-r{right:20px;color:var(--c2);}
+/* the thumb itself */
+.sr-thumb{
+  position:absolute;
+  left:50%;transform:translateX(-50%);
+  width:48px;height:48px;border-radius:50%;
+  background:var(--card-bg);
+  box-shadow:0 2px 16px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.06);
+  display:flex;align-items:center;justify-content:center;
+  z-index:2;transition:transform .0s;
+  pointer-events:none;
+}
+[data-theme="dark"] .sr-thumb{box-shadow:0 2px 16px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.08);}
+.sr-thumb svg{width:18px;height:18px;color:var(--text3);transition:color .12s;}
+/* When moved right — thumb goes teal */
+.sr-thumb-track.moving-r .sr-thumb svg{color:var(--c2);}
+/* When moved left — thumb goes red */
+.sr-thumb-track.moving-l .sr-thumb svg{color:var(--flag);}
+
+/* ══════════════════════════════════════════
+   SHOT RUNNER — DETAIL PANEL (swipe-up)
+══════════════════════════════════════════ */
+.sr-detail-panel{
+  position:absolute;inset:0;
+  background:var(--bg);
+  border-radius:28px;
+  display:flex;flex-direction:column;
+  transform:translateY(100%);
+  transition:transform .38s var(--spring);
+  overflow:hidden;
+  z-index:5;
+  touch-action:pan-y;
+}
+[data-theme="dark"] .sr-detail-panel{background:var(--bg2);}
+.sr-detail-panel.visible{transform:translateY(0);}
+
+/* Collapse handle */
+.sr-detail-handle{
+  flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 0 0;cursor:pointer;-webkit-tap-highlight-color:transparent;
+}
+.sr-detail-handle-bar{width:36px;height:4px;background:var(--sep);border-radius:999px;}
+
+/* Collapse button (chevron up to dismiss detail) */
+.sr-detail-collapse{
+  position:absolute;top:12px;right:16px;
+  width:30px;height:30px;border-radius:50%;
+  background:var(--fill);border:none;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text3);-webkit-tap-highlight-color:transparent;
+  transition:all .15s;
+}
+.sr-detail-collapse:active{opacity:.6;}
+.sr-detail-collapse svg{width:16px;height:16px;}
+
+/* Shot info header inside detail */
+.sr-detail-shot-header{
+  flex-shrink:0;padding:12px 20px 0;
+}
+.sr-detail-badge{
+  font-family:var(--ff-mono);font-size:10px;color:var(--text3);
+  letter-spacing:1.5px;text-transform:uppercase;
+  display:flex;align-items:center;gap:7px;margin-bottom:4px;
+}
+.sr-detail-badge .sc{color:var(--c1);}
+.sr-detail-badge .sh{color:var(--c2);}
+.sr-detail-badge-framing{background:var(--fill);border-radius:5px;font-family:var(--ff-mono);font-size:9px;font-weight:700;letter-spacing:.3px;padding:2px 7px;color:var(--text2);}
+.sr-detail-subject{font-family:var(--ff-body);font-size:22px;font-weight:700;letter-spacing:-.3px;color:var(--text);margin-bottom:2px;}
+.sr-detail-desc{font-family:var(--ff-body);font-size:14px;color:var(--text3);margin-bottom:12px;}
+
+/* Tabs */
+.sr-detail-tabs{
+  display:flex;border-bottom:.5px solid var(--sep);
+  padding:0 20px;flex-shrink:0;
+}
+.sr-detail-tab{
+  flex:1;text-align:center;
+  font-family:var(--ff-body);font-size:13px;font-weight:500;
+  color:var(--text3);padding:9px 0;cursor:pointer;
+  border-bottom:2px solid transparent;
+  transition:all .15s;margin-bottom:-1px;
+  -webkit-tap-highlight-color:transparent;
+}
+.sr-detail-tab.active{color:var(--c1);border-bottom-color:var(--c1);}
+
+/* Tab content */
+.sr-detail-body{
+  flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  padding:16px 20px calc(var(--safe-b)+16px);
+}
+.detail-label{
+  font-family:var(--ff-mono);font-size:9px;font-weight:600;
+  letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);
+  margin-bottom:6px;
+}
+.detail-textarea{
+  width:100%;background:var(--input-bg);border:none;border-radius:12px;
+  color:var(--text);font-family:var(--ff-body);font-size:14px;line-height:1.5;
+  padding:12px 14px;resize:none;outline:none;min-height:80px;
+  -webkit-user-select:text;user-select:text;caret-color:var(--c1);
+  margin-bottom:14px;
+}
+.detail-textarea::placeholder{color:var(--text4);}
+.detail-row{display:flex;gap:10px;margin-bottom:10px;}
+.detail-field{flex:1;}
+.detail-input{
+  width:100%;background:var(--input-bg);border:none;border-radius:10px;
+  color:var(--text);font-family:var(--ff-body);font-size:14px;
+  padding:10px 12px;outline:none;
+  -webkit-user-select:text;user-select:text;caret-color:var(--c1);
+}
+.detail-input::placeholder{color:var(--text4);}
+.detail-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.detail-tag{
+  padding:6px 13px;background:var(--fill);border:none;border-radius:999px;
+  font-family:var(--ff-mono);font-size:10px;font-weight:600;
+  letter-spacing:.3px;text-transform:uppercase;color:var(--text2);
+  cursor:pointer;-webkit-tap-highlight-color:transparent;transition:all .12s;
+}
+.detail-tag.on{background:var(--c1-d);color:var(--c1);}
+.detail-tag:active{transform:scale(.92);}
+
+/* hint text at bottom of compact card */
+.sr-swipe-hint{
+  text-align:center;
+  font-family:var(--ff-body);font-size:11px;color:var(--text4);
+  margin-top:8px;letter-spacing:.1px;
+}
+
+/* Print */
+@media print{#shot-runner,.btn,#settings-sheet,#hold-reason-sheet,.dash-header,#toast{display:none!important;}.dash-body{padding:0;}}
+</style>
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ BLANK STATE ═══ -->
+  <div class="screen active" id="screen-blank">
+    <div class="blank-bg"></div>
+    <div class="blank-wordmark">
+      <div><span class="blank-343">343</span><span class="blank-set">Set</span></div>
+      <div class="blank-sub">Production Tracking</div>
+    </div>
+    <div class="blank-sliders">
+      <!-- IMPORT -->
+      <div class="hslider import-slider blank-slider" id="sl-import">
+        <div class="hslider-track">
+          <div class="hslider-fill" id="sl-import-fill"></div>
+          <div class="hslider-thumb hslider-thumb-icon" id="sl-import-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <div class="hslider-arrows">
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="hslider-name">IMPORT SHOTLIST</div>
+        </div>
+      </div>
+      <div class="blank-or">or</div>
+      <!-- GUERILLA -->
+      <div class="hslider guerilla-slider blank-slider" id="sl-guerilla">
+        <div class="hslider-track">
+          <div class="hslider-fill" id="sl-guerilla-fill"></div>
+          <div class="hslider-thumb hslider-thumb-icon" id="sl-guerilla-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </div>
+          <div class="hslider-arrows">
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="hslider-name">GUERILLA SHOOT</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ IMPORT SCREEN ═══ -->
+  <div class="screen slide-up" id="screen-import">
+    <div class="top-bar">
+      <div class="top-back" onclick="goToBlank()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </div>
+      <div class="top-title">Import</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="import-body">
+      <!-- File drop -->
+      <div class="import-drop-zone" id="import-drop-zone" onclick="document.getElementById('import-file-input').click()">
+        <input type="file" id="import-file-input" accept=".csv,.txt,.pdf,.tsv" style="display:none;" onchange="importHandleFile(this)">
+        <div class="import-drop-icon">📂</div>
+        <div class="import-drop-title">Upload File</div>
+        <div class="import-drop-sub">.csv · .txt · .tsv · .pdf</div>
+      </div>
+      <div class="import-or">or paste shotlist</div>
+      <!-- Format hints -->
+      <div class="import-fmt-list">
+        <div class="import-fmt-row"><span class="import-fmt-tag">PDF</span><code>8/1/ CU Kyoko  Kyoko taps her foot</code></div>
+        <div class="import-fmt-row"><span class="import-fmt-tag">CSV</span><code>Scene, Setup, Framing, Subject, Description</code></div>
+        <div class="import-fmt-row"><span class="import-fmt-tag">Tab</span><code>1  A  WS  Maya  Enters kitchen</code></div>
+      </div>
+      <textarea class="import-textarea" id="import-raw-text"
+        placeholder="8/1/ CU Kyoko  Kyoko taps her foot&#10;8/2/ MS Kyoko, Bus Sign  She looks at the sign&#10;&#10;— or paste CSV —&#10;1,A,WS,Maya,Enters kitchen"></textarea>
+      <div class="import-error" id="import-error"></div>
+    </div>
+    <div class="import-footer">
+      <button class="btn btn-primary btn-full" onclick="runParse()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6" transform="rotate(180,12,12)"/></svg>
+        Parse Shots
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ GUERILLA SCREEN ═══ -->
+  <div class="screen slide-up" id="screen-guerilla">
+    <div class="top-bar">
+      <div class="top-back" onclick="goToBlank()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </div>
+      <div class="top-title">Guerilla</div>
+      <div class="top-action" onclick="saveGuerillaDraft()">Save</div>
+    </div>
+    <div class="guerilla-body" id="guerilla-body">
+      <!-- Entry form -->
+      <div class="g-entry-block">
+        <div class="g-label">Framing</div>
+        <div class="g-framing-chips" id="g-framing-chips">
+          <!-- populated by JS -->
+        </div>
+        <div class="g-entry-row">
+          <div style="flex:0 0 80px;">
+            <div class="g-label">Scene #</div>
+            <input class="g-input mono" id="g-scene" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="1A">
+          </div>
+          <div style="flex:0 0 70px;">
+            <div class="g-label">Shot</div>
+            <input class="g-input mono" id="g-shot" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="characters" placeholder="A">
+          </div>
+          <div style="flex:1;">
+            <div class="g-label">Subject</div>
+            <input class="g-input" id="g-subject" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="words" placeholder="Maya">
+          </div>
+        </div>
+        <div class="g-label">Description</div>
+        <input class="g-input" id="g-desc" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="sentences" placeholder="Enters the kitchen, looks around" style="margin-bottom:12px;">
+        <div class="g-add-btn" onclick="addGuerillaShot()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Add Shot
+        </div>
+      </div>
+      <!-- Shot list -->
+      <div id="g-shot-list"></div>
+    </div>
+    <div class="guerilla-footer">
+      <button class="btn btn-ghost" onclick="saveGuerillaDraft()" style="flex:0 0 90px;">Save & Close</button>
+      <button class="btn btn-teal btn-full" id="g-approve-btn" onclick="goToGuerillaReview()" style="display:none;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="13" height="13"><polyline points="20 6 9 17 4 12"/></svg>
+        Review Shots
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══ REVIEW SCREEN ═══ -->
+  <div class="screen slide-up" id="screen-review">
+    <div class="top-bar">
+      <div class="top-back" id="review-back-btn" onclick="reviewGoBack()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </div>
+      <div class="top-title" id="review-title">Review Shots</div>
+      <div style="width:36px;"></div>
+    </div>
+    <div class="review-controls">
+      <div class="review-count" id="review-count">0 shots</div>
+      <div class="review-sel-btns">
+        <span class="review-sel-btn on" onclick="importSelectAll()">All</span>
+        <span class="review-sel-btn" onclick="importSelectNone()">None</span>
+      </div>
+    </div>
+    <!-- Scene filter chips -->
+    <div class="scene-filter-bar" id="scene-filter-bar"></div>
+    <div class="review-body" id="review-body"></div>
+    <div class="review-footer">
+      <div class="hslider approve-slider" id="sl-approve">
+        <div class="hslider-track">
+          <div class="hslider-fill" id="sl-approve-fill"></div>
+          <div class="hslider-thumb" id="sl-approve-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="hslider-thumb-text">Approve for Shoot Day</span>
+          </div>
+          <div class="hslider-arrows">
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="hslider-name">LOCK IN THE DAY</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ DASHBOARD ═══ -->
+  <div class="screen slide-up" id="screen-dashboard">
+    <div class="dash-header">
+      <div class="dash-wordmark">343<span>Set</span></div>
+      <div class="dash-header-actions">
+        <div class="dash-icon-btn" onclick="openNewDay()" title="New / Import">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="dash-icon-btn" onclick="openSettings()" title="Settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
+        <div class="dash-icon-btn" onclick="resetAll()" title="Reset day">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+        </div>
+      </div>
+    </div>
+    <div class="dash-body" id="dash-body">
+      <!-- injected by renderDashboard() -->
+    </div>
+  </div>
+
+</div><!-- /app -->
+
+<!-- ═══ SHOT RUNNER ═══ -->
+<div id="shot-runner" class="hidden">
+  <div class="sr-header">
+    <div class="sr-close" onclick="closeShotRunner()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </div>
+    <div class="sr-progress-bar"><div class="sr-progress-fill" id="sr-progress-fill" style="width:0%"></div></div>
+    <div class="sr-count" id="sr-count">0/0</div>
+  </div>
+  <div class="sr-hints">
+    <div class="sr-hint">Swipe up or scroll to edit details</div>
+  </div>
+  <div class="sr-card-zone" id="sr-card-zone"></div>
+  <div class="sr-bottom-row">
+    <div class="sr-nav-btn" id="sr-prev-btn" onclick="srNavPrev()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+    </div>
+    <div class="sr-tags-scroll" id="sr-tags-row"></div>
+    <div class="sr-nav-btn" id="sr-next-btn" onclick="srNavNext()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- Hold Reason Sheet -->
+<div class="hold-sheet-overlay" id="hold-overlay" onclick="cancelHoldReason()"></div>
+<div id="hold-reason-sheet">
+  <div class="hold-sheet-handle"></div>
+  <div class="hold-sheet-title">Why on hold?</div>
+  <div class="hold-reason-chips" id="hold-reason-chips">
+    <div class="hold-chip" onclick="holdChipPick(this)">Light setup</div>
+    <div class="hold-chip" onclick="holdChipPick(this)">Actor not ready</div>
+    <div class="hold-chip" onclick="holdChipPick(this)">Needs reframe</div>
+    <div class="hold-chip" onclick="holdChipPick(this)">Technical issue</div>
+    <div class="hold-chip" onclick="holdChipPick(this)">Weather</div>
+    <div class="hold-chip" onclick="holdChipPick(this)">Revisit later</div>
+  </div>
+  <input class="hold-input" id="hold-custom-input" placeholder="Or type a reason…" autocomplete="off">
+  <div class="hold-confirm-btn" onclick="confirmHoldReason()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="14" height="14"><polyline points="9 18 15 12 9 6" transform="rotate(180,12,12)"/></svg>
+    Mark On Hold
+  </div>
+</div>
+
+<!-- Settings overlay -->
+<div class="settings-overlay" id="settings-overlay" onclick="closeSettings()"></div>
+
+<!-- Settings sheet -->
+<div id="settings-sheet">
+  <div class="settings-handle"></div>
+  <div class="settings-header">
+    <div class="settings-title">Settings</div>
+    <div class="settings-done" onclick="closeSettings()">Done</div>
+  </div>
+  <div class="settings-body">
+
+    <!-- Appearance -->
+    <div class="settings-section-title">Appearance</div>
+    <div class="settings-group">
+      <div class="settings-row">
+        <div class="settings-row-label">Dark Mode</div>
+        <div class="ios-toggle" id="toggle-dark" onclick="toggleDark()">
+          <div class="ios-toggle-thumb"></div>
+        </div>
+      </div>
+      <div class="settings-row">
+        <div class="settings-row-label">Condensed</div>
+        <div class="ios-toggle" id="toggle-condensed" onclick="toggleCondensed()">
+          <div class="ios-toggle-thumb"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Font -->
+    <div class="settings-section-title">Font</div>
+    <div class="settings-group">
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:12px;">
+        <div class="font-options" id="font-options">
+          <div class="font-opt" style="font-family:-apple-system,sans-serif;"     onclick="setFont('sys')"    data-font="sys">Default</div>
+          <div class="font-opt" style="font-family:-apple-system,sans-serif;letter-spacing:-.3px;font-weight:300;" onclick="setFont('light')"  data-font="light">Light</div>
+          <div class="font-opt" style="font-family:'Georgia',serif;"              onclick="setFont('serif')"  data-font="serif">Serif</div>
+          <div class="font-opt" style="font-family:ui-monospace,monospace;"        onclick="setFont('mono')"   data-font="mono">Mono</div>
+        </div>
+        <div id="font-preview" style="font-size:22px;font-weight:600;color:var(--text);letter-spacing:-.3px;padding-bottom:4px;">343Set — Shoot Day</div>
+      </div>
+    </div>
+
+    <!-- Accent Color -->
+    <div class="settings-section-title">Accent Color</div>
+    <div class="settings-group">
+      <div class="settings-row" style="flex-direction:column;align-items:flex-start;gap:12px;">
+        <div class="settings-row-label" style="color:var(--text3);font-size:13px;">Primary</div>
+        <div class="color-swatches" id="accent1-swatches"></div>
+        <div class="settings-row-label" style="color:var(--text3);font-size:13px;margin-top:4px;">Complementary</div>
+        <div class="color-swatches" id="accent2-swatches"></div>
+      </div>
+    </div>
+
+    <!-- Export -->
+    <div class="settings-section-title">Export Shoot Day</div>
+    <div class="settings-group">
+      <div class="settings-export-btn" onclick="exportPDF()">
+        <div class="settings-export-icon pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        </div>
+        <div class="settings-export-info">
+          <div class="settings-export-title">Export as PDF</div>
+          <div class="settings-export-desc">Print-ready shoot day report</div>
+        </div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14" style="color:var(--text4)"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+      <div class="settings-export-btn" onclick="exportSetFile()">
+        <div class="settings-export-icon json">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="21 15 21 21 3 21 3 15"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <div class="settings-export-info">
+          <div class="settings-export-title">Export .343set File</div>
+          <div class="settings-export-desc">Restore on any device</div>
+        </div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="14" height="14" style="color:var(--text4)"><polyline points="9 18 15 12 9 6"/></svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script>
+/* ══════════════════════════════════════
+   STATE
+══════════════════════════════════════ */
+const DEFAULT_STATE = {
+  shotlist: [],
+  approved: false,
+  guerillaDraft: []
+};
+
+let S = loadState();
+
+function loadState(){
+  try {
+    const d = localStorage.getItem('343set2_v1');
+    if(d) return Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), JSON.parse(d));
+  } catch(e){}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+function saveState(){
+  try { localStorage.setItem('343set2_v1', JSON.stringify(S)); } catch(e){}
+}
+function resetAll(){
+  if(!confirm('Clear all shots and start over?')) return;
+  S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  saveState();
+  goToBlank();
+  showToast('Day cleared');
+}
+
+/* ══════════════════════════════════════
+   SCREEN MANAGEMENT
+══════════════════════════════════════ */
+let _currentScreen = 'blank';
+let _reviewFromSource = 'import'; // 'import' | 'guerilla'
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-'+id).classList.add('active');
+  _currentScreen = id;
+}
+
+function goToBlank(){
+  if(S.approved && S.shotlist.length){
+    showScreen('dashboard');
+    renderDashboard();
+  } else {
+    showScreen('blank');
+  }
+}
+
+function openNewDay(){
+  if(confirm('Start a new import? Current shots will be cleared.')) {
+    S.shotlist = [];
+    S.approved = false;
+    saveState();
+    showScreen('import');
+    document.getElementById('import-raw-text').value = '';
+  }
+}
+
+/* ══════════════════════════════════════
+   TOAST
+══════════════════════════════════════ */
+let _toastTimer = null;
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(_toastTimer);
+  _toastTimer = setTimeout(()=>t.classList.remove('show'), 1800);
+}
+
+/* ══════════════════════════════════════
+   IMPORT FLOW
+══════════════════════════════════════ */
+function openImport(){
+  showScreen('import');
+  document.getElementById('import-raw-text').value = '';
+  document.getElementById('import-error').style.display = 'none';
+}
+
+function runParse(){
+  importParseShotlist();
+}
+
+/* File drop zone drag events */
+(function(){
+  document.addEventListener('DOMContentLoaded', ()=>{
+    const zone = document.getElementById('import-drop-zone');
+    if(!zone) return;
+    zone.addEventListener('dragover', e=>{ e.preventDefault(); zone.classList.add('drag-over'); });
+    zone.addEventListener('dragleave', ()=> zone.classList.remove('drag-over'));
+    zone.addEventListener('drop', e=>{
+      e.preventDefault(); zone.classList.remove('drag-over');
+      const file = e.dataTransfer.files[0];
+      if(!file) return;
+      importHandleFile({files:[file]});
+    });
+  });
+})();
+
+/* ══════════════════════════════════════
+   GUERILLA FLOW
+══════════════════════════════════════ */
+const GUERILLA_FRAMINGS = ['WS','MS','MCU','CU','OTS','POV','INSERT','EWS','ECU','2-SHOT'];
+let _gFraming = '';
+let _gShots = [];
+
+function openGuerilla(){
+  _gShots = S.guerillaDraft ? [...S.guerillaDraft] : [];
+  _gFraming = '';
+  showScreen('guerilla');
+  renderGuerillaFramingChips();
+  renderGuerillaList();
+  document.getElementById('g-scene').focus();
+}
+
+function renderGuerillaFramingChips(){
+  const el = document.getElementById('g-framing-chips');
+  el.innerHTML = GUERILLA_FRAMINGS.map(f=>
+    `<div class="g-chip${_gFraming===f?' on':''}" onclick="gPickFraming('${f}')">${f}</div>`
+  ).join('') + `<div class="g-chip" onclick="gCustomFraming()">+ Custom</div>`;
+}
+
+function gPickFraming(f){
+  _gFraming = (_gFraming === f) ? '' : f;
+  renderGuerillaFramingChips();
+}
+
+function gCustomFraming(){
+  const v = prompt('Framing type:');
+  if(v && v.trim()){ _gFraming = v.trim().toUpperCase(); renderGuerillaFramingChips(); }
+}
+
+function addGuerillaShot(){
+  const scene   = document.getElementById('g-scene').value.trim();
+  const shot    = document.getElementById('g-shot').value.trim();
+  const subject = document.getElementById('g-subject').value.trim();
+  const desc    = document.getElementById('g-desc').value.trim();
+  if(!scene){ showToast('Enter a scene number'); document.getElementById('g-scene').focus(); return; }
+  if(!subject && !desc){ showToast('Add a subject or description'); document.getElementById('g-subject').focus(); return; }
+  _gShots.push({
+    id: Date.now()+Math.random(),
+    scene, shot,
+    framing: _gFraming,
+    subject, desc,
+    status:'pending', note:'', tags:[]
+  });
+  // Clear inputs, keep scene + framing
+  document.getElementById('g-shot').value = '';
+  document.getElementById('g-subject').value = '';
+  document.getElementById('g-desc').value = '';
+  document.getElementById('g-subject').focus();
+  renderGuerillaList();
+  if(navigator.vibrate) navigator.vibrate([10]);
+}
+
+function renderGuerillaList(){
+  const el = document.getElementById('g-shot-list');
+  const approveBtn = document.getElementById('g-approve-btn');
+  if(!_gShots.length){
+    el.innerHTML = `<div class="g-empty">No shots yet.<br>Add your first shot above.</div>`;
+    approveBtn.style.display = 'none';
+    return;
+  }
+  approveBtn.style.display = 'flex';
+  el.innerHTML = `
+    <div class="g-list-header">
+      <div class="g-list-title">${_gShots.length} shot${_gShots.length!==1?'s':''}</div>
+    </div>` +
+    _gShots.map((s,i)=>`
+    <div class="g-shot-item">
+      <div class="g-shot-info">
+        <div class="g-shot-badge">
+          ${s.framing?`<span class="g-shot-framing">${s.framing}</span>`:''}
+          <span class="g-shot-num">SC.${s.scene}${s.shot?' · '+s.shot:''}</span>
+        </div>
+        <div class="g-shot-desc">${escapeHtml(s.subject||'')}${s.subject&&s.desc?' — ':''}${escapeHtml(s.desc||'')}</div>
+      </div>
+      <div class="sl-reorder-btns" style="display:flex;flex-direction:column;gap:3px;flex-shrink:0;">
+        <div class="reorder-btn${i===0?' off':''}" onclick="gMoveShot(${i},-1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </div>
+        <div class="reorder-btn${i===_gShots.length-1?' off':''}" onclick="gMoveShot(${i},1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+      <div class="g-del-btn" onclick="gDeleteShot(${i})">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
+      </div>
+    </div>`).join('');
+}
+
+function gMoveShot(idx, dir){
+  const n = idx+dir;
+  if(n<0||n>=_gShots.length) return;
+  [_gShots[idx],_gShots[n]] = [_gShots[n],_gShots[idx]];
+  renderGuerillaList();
+}
+
+function gDeleteShot(idx){
+  _gShots.splice(idx,1);
+  renderGuerillaList();
+}
+
+function saveGuerillaDraft(){
+  S.guerillaDraft = _gShots;
+  saveState();
+  goToBlank();
+  showToast('Saved draft');
+}
+
+function goToGuerillaReview(){
+  if(!_gShots.length){ showToast('Add at least one shot'); return; }
+  _importParsed = _gShots.map((s,i)=>({...s, id:Date.now()+i}));
+  _importSelected = new Set(_importParsed.map(s=>s.id));
+  _reviewFromSource = 'guerilla';
+  _sceneFilter = null;
+  document.getElementById('review-title').textContent = 'Review Shots';
+  showScreen('review');
+  renderImportSelect();
+  initApproveSilder();
+}
+
+/* ══════════════════════════════════════
+   REVIEW SCREEN
+══════════════════════════════════════ */
+function reviewGoBack(){
+  if(_reviewFromSource === 'guerilla') showScreen('guerilla');
+  else showScreen('import');
+}
+
+function initApproveSilder(){
+  // Re-init each time (destroy previous by re-cloning node)
+  const orig = document.getElementById('sl-approve');
+  const fresh = orig.cloneNode(true);
+  orig.parentNode.replaceChild(fresh, orig);
+  initHSlider(
+    document.getElementById('sl-approve'),
+    document.getElementById('sl-approve-fill'),
+    document.getElementById('sl-approve-thumb'),
+    () => approveForShootDay()
+  );
+}
+
+function approveForShootDay(){
+  const selected = _importParsed.filter(s=>_importSelected.has(s.id));
+  if(!selected.length){ showToast('Select at least one shot'); return; }
+  S.shotlist = selected.map((s,i)=>({
+    ...s,
+    id: Date.now()+i,
+    status:'pending', note:'', tags:[]
+  }));
+  S.approved = true;
+  S.guerillaDraft = [];
+  saveState();
+  showScreen('dashboard');
+  renderDashboard();
+  showToast(`${selected.length} shots approved ✓`);
+}
+
+/* ══════════════════════════════════════
+   DASHBOARD
+══════════════════════════════════════ */
+function renderDashboard(){
+  const total   = S.shotlist.length;
+  const done    = S.shotlist.filter(s=>s.status==='done').length;
+  const hold    = S.shotlist.filter(s=>s.status==='hold').length;
+  const pending = total - done - hold;
+  const pct     = total ? Math.round((done/total)*100) : 0;
+
+  const shotsHtml = S.shotlist.map(s=>{
+    const statusCls = s.status==='done'?'done':s.status==='hold'?'hold':'';
+    const checkIcon = s.status==='done'
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>`
+      : s.status==='hold'
+      ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>`
+      : '';
+    return `<div class="shot-list-item" onclick="srJumpToShot('${s.id}')">
+      <div class="shot-list-status ${statusCls}">${checkIcon}</div>
+      <div class="shot-list-info">
+        <div class="shot-list-hed">
+          <span class="s">SC.${s.scene}</span>
+          ${s.shot?`<span>·</span><span class="sh">${s.shot}</span>`:''}
+          ${s.framing?`<span class="shot-list-fr">${s.framing}</span>`:''}
+          <span class="shot-list-sub">${escapeHtml(s.subject||'')}</span>
+        </div>
+        <div class="shot-list-desc">${escapeHtml(s.desc||'')}</div>
+      </div>
+    </div>`;
+  }).join('');
+
+  document.getElementById('dash-body').innerHTML = `
+    <!-- Progress -->
+    <div class="progress-block">
+      <div class="progress-header">
+        <div class="progress-title">Shoot Day</div>
+        <div class="progress-frac"><span class="done">${done}</span> / ${total}</div>
+      </div>
+      <div class="progress-bar-track">
+        <div class="progress-bar-fill" style="width:${pct}%"></div>
+      </div>
+      <div class="progress-stats">
+        <div class="progress-stat">
+          <div class="progress-stat-num c2">${done}</div>
+          <div class="progress-stat-label">Done</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat-num c1">${hold}</div>
+          <div class="progress-stat-label">Hold</div>
+        </div>
+        <div class="progress-stat">
+          <div class="progress-stat-num">${pending}</div>
+          <div class="progress-stat-label">Left</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Swipe Mode slider -->
+    <div class="swipe-mode-block">
+      <div class="hslider swipe-mode-slider" id="sl-swipe-mode">
+        <div class="hslider-track">
+          <div class="hslider-fill" id="sl-swipe-fill"></div>
+          <div class="hslider-thumb" id="sl-swipe-thumb">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="16" height="16"><polygon points="5 3 19 12 5 21 5 3" fill="currentColor" stroke="none"/></svg>
+            <span class="hslider-thumb-text" style="font-size:12px;letter-spacing:2px;">Enter Swipe Mode</span>
+          </div>
+          <div class="hslider-arrows">
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <svg width="6" height="11" viewBox="0 0 8 14" fill="none"><path d="M1 1l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          </div>
+          <div class="hslider-name">SWIPE THROUGH YOUR SHOTS</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Collapsible shots list -->
+    <div class="shots-collapse" id="shots-collapse">
+      <div class="shots-collapse-head" onclick="toggleShots()">
+        <div class="shots-collapse-title">All Shots</div>
+        <div class="shots-collapse-count">${total} shots</div>
+        <div class="shots-collapse-chevron">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </div>
+      </div>
+      <div class="shots-collapse-body">${shotsHtml}</div>
+    </div>
+  `;
+
+  // Wire swipe mode slider
+  initHSlider(
+    document.getElementById('sl-swipe-mode'),
+    document.getElementById('sl-swipe-fill'),
+    document.getElementById('sl-swipe-thumb'),
+    () => openShotRunner()
+  );
+}
+
+function toggleShots(){
+  document.getElementById('shots-collapse').classList.toggle('open');
+}
+
+/* ══════════════════════════════════════
+   SHOT RUNNER
+══════════════════════════════════════ */
+let _srIdx = 0;
+const SR_QUICK_TAGS = ['CU','MCU','MS','WS','OTS','POV','INSERT','2-SHOT','MOVING'];
+
+// Hold reason state
+let _holdPendingIdx = -1;
+let _holdReason = '';
+
+function openShotRunner(){
+  if(!S.shotlist || !S.shotlist.length){ showToast('No shots approved'); return; }
+  // Re-entry: held first, then pending
+  const held    = S.shotlist.findIndex(s=>s.status==='hold');
+  const pending = S.shotlist.findIndex(s=>s.status==='pending');
+  _srIdx = held >= 0 ? held : pending >= 0 ? pending : 0;
+  document.getElementById('shot-runner').classList.remove('hidden');
+  document.body.style.overflow='hidden';
+  renderSRCard();
+}
+
+function closeShotRunner(){
+  document.getElementById('shot-runner').classList.add('hidden');
+  document.body.style.overflow='';
+  saveState();
+  renderDashboard();
+}
+
+function srNavPrev(){
+  if(_srIdx <= 0) return;
+  _srIdx--;
+  renderSRCard();
+}
+
+function srNavNext(){
+  if(_srIdx >= S.shotlist.length-1) return;
+  _srIdx++;
+  renderSRCard();
+}
+
+function renderSRTags(){
+  const row = document.getElementById('sr-tags-row');
+  if(!row || _srIdx >= S.shotlist.length) return;
+  const shot = S.shotlist[_srIdx];
+  const active = shot.tags||[];
+  row.innerHTML = SR_QUICK_TAGS.map(t=>
+    `<div class="sr-tag-btn${active.includes(t)?' on':''}" onclick="srToggleTag('${t}')">${t}</div>`
+  ).join('') +
+  `<div class="sr-tag-btn" onclick="srAddCustomTag()" style="color:var(--text3)">+</div>`;
+}
+
+function srToggleTag(tag){
+  if(_srIdx >= S.shotlist.length) return;
+  const shot = S.shotlist[_srIdx];
+  if(!shot.tags) shot.tags=[];
+  const i = shot.tags.indexOf(tag);
+  if(i>=0) shot.tags.splice(i,1); else shot.tags.push(tag);
+  saveState();
+  renderSRTags();
+}
+
+function srAddCustomTag(){
+  const t = prompt('Tag:');
+  if(t&&t.trim()) srToggleTag(t.trim().toUpperCase());
+}
+
+/* ── DETAIL PANEL STATE ── */
+let _srDetailOpen = false;
+let _srDetailTab  = 'continuity';
+
+function renderSRCard(){
+  const zone = document.getElementById('sr-card-zone');
+  const total = S.shotlist.length;
+  const done  = S.shotlist.filter(s=>s.status==='done').length;
+  document.getElementById('sr-progress-fill').style.width = total ? Math.round((done/total)*100)+'%' : '0%';
+  document.getElementById('sr-count').textContent = done+'/'+total;
+  const pb = document.getElementById('sr-prev-btn');
+  const nb = document.getElementById('sr-next-btn');
+  if(pb) pb.classList.toggle('off', _srIdx<=0);
+  if(nb) nb.classList.toggle('off', _srIdx>=S.shotlist.length-1);
+  renderSRTags();
+  _srDetailOpen = false;
+
+  if(S.shotlist.length && S.shotlist.every(s=>s.status!=='pending')){
+    const holdCount = S.shotlist.filter(s=>s.status==='hold').length;
+    zone.innerHTML = `<div class="sr-wrap-screen">
+      <div class="sr-wrap-icon">🎬</div>
+      <div class="sr-wrap-title">That's a Wrap!</div>
+      <div class="sr-wrap-sub">${done} done.${holdCount?`<br><span style="color:var(--flag);">${holdCount} on hold.</span>`:''}</div>
+      ${holdCount ? `<div class="btn btn-ghost" onclick="srReviewHeld()" style="margin-top:4px;">Review On Hold</div>` : ''}
+      <div class="btn btn-teal" onclick="closeShotRunner()" style="margin-top:4px;min-width:160px;">Close Runner</div>
+    </div>`;
+    return;
+  }
+
+  _srIdx = Math.max(0, Math.min(_srIdx, S.shotlist.length-1));
+  const shot = S.shotlist[_srIdx];
+
+  const statusBadge = shot.status==='done'
+    ? `<div class="sr-card-status-badge done">✓ Done</div>`
+    : shot.status==='hold'
+    ? `<div class="sr-card-status-badge hold">⏸ On Hold</div>`
+    : '';
+
+  const tagsHtml = shot.tags&&shot.tags.length
+    ? `<div class="sr-card-tags">${shot.tags.map(t=>`<span class="sr-card-tag">${t}</span>`).join('')}</div>`
+    : '';
+
+  zone.innerHTML = `
+    <div class="sr-card" id="sr-active-card">
+      ${statusBadge}
+
+      <!-- Shot info -->
+      <div class="sr-card-badge">
+        SC.<span class="sc">${shot.scene}</span>
+        ${shot.shot ? `· SHOT <span class="sh">${shot.shot}</span>` : ''}
+        ${shot.framing ? `<span class="sr-card-framing">${escapeHtml(shot.framing)}</span>` : ''}
+      </div>
+      <div class="sr-card-subject">${escapeHtml(shot.subject||'—')}</div>
+      <div class="sr-card-desc">${escapeHtml(shot.desc||'')}</div>
+      ${tagsHtml}
+
+      <!-- Thumb slider -->
+      <div class="sr-thumb-track" id="sr-thumb-track">
+        <div class="sr-thumb-fill-l" id="sr-fill-l"></div>
+        <div class="sr-thumb-fill-r" id="sr-fill-r"></div>
+        <div class="sr-thumb-lbl-l">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="12" height="12"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          Hold
+        </div>
+        <div class="sr-thumb-lbl-r">
+          Done
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" width="12" height="12"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </div>
+        <div class="sr-thumb" id="sr-thumb">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="18" height="18"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/><polyline points="12 19 5 12 12 5" style="stroke:currentColor"/></svg>
+        </div>
+      </div>
+
+      <div class="sr-swipe-hint">Swipe up or scroll to edit details</div>
+
+      <!-- Detail panel (slides up) -->
+      <div class="sr-detail-panel" id="sr-detail-panel">
+        <div class="sr-detail-handle" onclick="closeSRDetail()">
+          <div class="sr-detail-handle-bar"></div>
+        </div>
+        <button class="sr-detail-collapse" onclick="closeSRDetail()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </button>
+        <div class="sr-detail-shot-header">
+          <div class="sr-detail-badge">
+            SC.<span class="sc">${shot.scene}</span>
+            ${shot.shot ? `· <span class="sh">${shot.shot}</span>` : ''}
+            ${shot.framing ? `<span class="sr-detail-badge-framing">${escapeHtml(shot.framing)}</span>` : ''}
+          </div>
+          <div class="sr-detail-subject">${escapeHtml(shot.subject||'')}</div>
+          <div class="sr-detail-desc">${escapeHtml(shot.desc||'')}</div>
+        </div>
+        <div class="sr-detail-tabs" id="sr-detail-tabs">
+          <div class="sr-detail-tab${_srDetailTab==='continuity'?' active':''}" onclick="setSRTab('continuity')">Continuity</div>
+          <div class="sr-detail-tab${_srDetailTab==='camera'?' active':''}" onclick="setSRTab('camera')">Camera</div>
+          <div class="sr-detail-tab${_srDetailTab==='director'?' active':''}" onclick="setSRTab('director')">Director</div>
+          <div class="sr-detail-tab${_srDetailTab==='time'?' active':''}" onclick="setSRTab('time')">Time</div>
+        </div>
+        <div class="sr-detail-body" id="sr-detail-body"></div>
+      </div>
+
+    </div>`;
+
+  initSRThumbGestures(document.getElementById('sr-thumb-track'), _srIdx);
+  initSRDetailGestures(document.getElementById('sr-active-card'), _srIdx);
+  renderSRDetailTab(_srIdx);
+}
+
+function openSRDetail(){
+  const panel = document.getElementById('sr-detail-panel');
+  if(panel){ panel.classList.add('visible'); _srDetailOpen=true; }
+}
+function closeSRDetail(){
+  const panel = document.getElementById('sr-detail-panel');
+  if(panel){ panel.classList.remove('visible'); _srDetailOpen=false; }
+}
+
+function setSRTab(tab){
+  _srDetailTab = tab;
+  document.querySelectorAll('.sr-detail-tab').forEach(el=>{
+    el.classList.toggle('active', el.textContent.toLowerCase()===tab);
+  });
+  renderSRDetailTab(_srIdx);
+}
+
+function renderSRDetailTab(idx){
+  const body = document.getElementById('sr-detail-body');
+  if(!body || !S.shotlist[idx]) return;
+  const shot = S.shotlist[idx];
+
+  switch(_srDetailTab){
+    case 'continuity':
+      body.innerHTML = `
+        <div class="detail-label">Continuity Notes</div>
+        <textarea class="detail-textarea" placeholder="Wardrobe, hair, props, lighting state, eye-lines…" onblur="srSaveDetail(${idx},'continuityNote',this.value)">${shot.continuityNote||''}</textarea>
+        <div class="detail-label">Quick Tags</div>
+        <div class="detail-tags" id="detail-tags"></div>`;
+      renderDetailTags(idx);
+      break;
+    case 'camera':
+      body.innerHTML = `
+        <div class="detail-row">
+          <div class="detail-field"><div class="detail-label">Framing</div>
+            <input class="detail-input" value="${escapeHtml(shot.framing||'')}" placeholder="WS / MCU…" onblur="srSaveDetail(${idx},'framing',this.value)"></div>
+          <div class="detail-field"><div class="detail-label">Move</div>
+            <input class="detail-input" value="${escapeHtml(shot.move||'')}" placeholder="Static / Handheld…" onblur="srSaveDetail(${idx},'move',this.value)"></div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-field"><div class="detail-label">Stop</div>
+            <input class="detail-input" value="${escapeHtml(shot.stop||'')}" placeholder="T2.8" onblur="srSaveDetail(${idx},'stop',this.value)"></div>
+          <div class="detail-field"><div class="detail-label">ISO</div>
+            <input class="detail-input" value="${escapeHtml(shot.iso||'')}" placeholder="800" inputmode="numeric" onblur="srSaveDetail(${idx},'iso',this.value)"></div>
+        </div>
+        <div class="detail-label">Lighting</div>
+        <textarea class="detail-textarea" placeholder="Key, fill, practical…" style="min-height:60px;" onblur="srSaveDetail(${idx},'lightNote',this.value)">${shot.lightNote||''}</textarea>`;
+      break;
+    case 'director':
+      body.innerHTML = `
+        <div class="detail-label">Scene Notes</div>
+        <textarea class="detail-textarea" placeholder="Blocking, intention, coverage…" onblur="srSaveDetail(${idx},'dirNote',this.value)">${shot.dirNote||''}</textarea>
+        <div class="detail-label">Takes / Performance</div>
+        <textarea class="detail-textarea" placeholder="Actor notes, what's working…" style="min-height:60px;" onblur="srSaveDetail(${idx},'takesNote',this.value)">${shot.takesNote||''}</textarea>`;
+      break;
+    case 'time':
+      const timeStr = shot.loggedAt ? new Date(shot.loggedAt).toLocaleTimeString('en-US',{hour:'2-digit',minute:'2-digit'}) : '—';
+      const setupMs = shot.setupMs || 0;
+      body.innerHTML = `
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <div style="background:var(--fill);border-radius:14px;padding:16px;text-align:center;">
+            <div style="font-size:24px;font-weight:700;color:var(--c1);letter-spacing:-.5px;">${setupMs ? fmtMs(setupMs) : '—'}</div>
+            <div style="font-family:var(--ff-mono);font-size:9px;color:var(--text4);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;">Setup Time</div>
+          </div>
+          <div style="background:var(--fill);border-radius:14px;padding:16px;text-align:center;">
+            <div style="font-size:24px;font-weight:700;color:var(--text);letter-spacing:-.5px;">${timeStr}</div>
+            <div style="font-family:var(--ff-mono);font-size:9px;color:var(--text4);letter-spacing:1.5px;text-transform:uppercase;margin-top:4px;">Logged At</div>
+          </div>
+        </div>
+        <div class="detail-label">AD Note</div>
+        <textarea class="detail-textarea" placeholder="Issues, delays, crew feedback…" style="min-height:60px;" onblur="srSaveDetail(${idx},'adNote',this.value)">${shot.adNote||''}</textarea>`;
+      break;
+  }
+}
+
+function renderDetailTags(idx){
+  const el = document.getElementById('detail-tags');
+  if(!el) return;
+  const shot = S.shotlist[idx];
+  const active = shot.tags||[];
+  const TAGS = ['CU','MCU','MS','WS','OTS','POV','INSERT','2-SHOT','MOVING'];
+  el.innerHTML = TAGS.map(t=>
+    `<div class="detail-tag${active.includes(t)?' on':''}" onclick="detailToggleTag(${idx},'${t}')">${t}</div>`
+  ).join('') + `<div class="detail-tag" onclick="detailAddTag(${idx})">+ Custom</div>`;
+}
+
+function detailToggleTag(idx, tag){
+  if(!S.shotlist[idx]) return;
+  const shot = S.shotlist[idx];
+  if(!shot.tags) shot.tags=[];
+  const i = shot.tags.indexOf(tag);
+  if(i>=0) shot.tags.splice(i,1); else shot.tags.push(tag);
+  saveState(); renderDetailTags(idx); renderSRTags();
+  // Also refresh card tags without full re-render
+  const cardTags = document.querySelector('.sr-card-tags');
+  if(cardTags) cardTags.innerHTML = shot.tags.map(t=>`<span class="sr-card-tag">${t}</span>`).join('');
+}
+
+function detailAddTag(idx){
+  const t = prompt('Tag:');
+  if(t&&t.trim()) detailToggleTag(idx, t.trim().toUpperCase());
+}
+
+function srSaveDetail(idx, field, val){
+  if(!S.shotlist[idx]) return;
+  S.shotlist[idx][field] = val.trim();
+  saveState();
+}
+
+function srReviewHeld(){
+  const idx = S.shotlist.findIndex(s=>s.status==='hold');
+  if(idx>=0){ _srIdx=idx; renderSRCard(); }
+}
+
+function srSaveNote(idx, val){
+  if(S.shotlist[idx]) S.shotlist[idx].note=val;
+  saveState();
+}
+
+function srMarkShot(idx, status){
+  if(!S.shotlist[idx]) return;
+  if(status === 'hold'){
+    // Show hold reason sheet before marking
+    _holdPendingIdx = idx;
+    _holdReason = '';
+    document.getElementById('hold-custom-input').value = '';
+    document.querySelectorAll('.hold-chip').forEach(c=>c.classList.remove('on'));
+    document.getElementById('hold-reason-sheet').classList.add('show');
+    document.getElementById('hold-overlay').classList.add('show');
+    setTimeout(()=>document.getElementById('hold-custom-input').focus(), 350);
+    return;
+  }
+  _confirmSrMark(idx, status, '');
+}
+
+function _confirmSrMark(idx, status, reason){
+  S.shotlist[idx].status = status;
+  if(reason) S.shotlist[idx].holdReason = reason;
+  saveState();
+  if(status==='done'){
+    let next = idx+1;
+    while(next<S.shotlist.length && S.shotlist[next].status==='done') next++;
+    if(next<S.shotlist.length) _srIdx=next;
+  }
+  renderSRCard();
+}
+
+/* Hold reason sheet */
+function holdChipPick(el){
+  document.querySelectorAll('.hold-chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('hold-custom-input').value = el.textContent;
+  _holdReason = el.textContent;
+}
+
+function confirmHoldReason(){
+  const custom = document.getElementById('hold-custom-input').value.trim();
+  _holdReason = custom || _holdReason || 'On hold';
+  closeHoldSheet();
+  _confirmSrMark(_holdPendingIdx, 'hold', _holdReason);
+  _holdPendingIdx = -1;
+}
+
+function cancelHoldReason(){
+  closeHoldSheet();
+}
+
+function closeHoldSheet(){
+  document.getElementById('hold-reason-sheet').classList.remove('show');
+  document.getElementById('hold-overlay').classList.remove('show');
+  document.getElementById('hold-custom-input').value = '';
+}
+
+function srJumpToShot(shotId){
+  const idx = S.shotlist.findIndex(s=>String(s.id)===String(shotId));
+  if(idx<0) return;
+  _srIdx = idx;
+  openShotRunner();
+}
+
+/* ── Thumb slider gestures ── */
+function initSRThumbGestures(track, idx){
+  if(!track) return;
+  const thumb = track.querySelector('#sr-thumb');
+  const fillL = track.querySelector('#sr-fill-l');
+  const fillR = track.querySelector('#sr-fill-r');
+  const TRACK_W = ()=> track.getBoundingClientRect().width;
+  let startX=0, dragging=false, dx=0;
+  const getX = e => e.touches ? e.touches[0].clientX : e.clientX;
+
+  function start(e){
+    if(e.button !== undefined && e.button !== 0) return;
+    startX = getX(e); dragging=false; dx=0;
+    document.body.style.userSelect = 'none';
+    document.body.style.webkitUserSelect = 'none';
+  }
+
+  function move(e){
+    const rawX = getX(e) - startX;
+    if(!dragging && Math.abs(rawX) < 4) return;
+    if(!dragging){ dragging = true; }
+    dx = rawX;
+    const tw = TRACK_W();
+    const maxDrag = tw/2 - 30;
+    const clamped = Math.max(-maxDrag, Math.min(maxDrag, dx));
+    const progress = Math.abs(clamped) / maxDrag;
+    thumb.style.transform = `translateX(calc(-50% + ${clamped}px))`;
+    track.classList.toggle('moving-r', clamped > 10);
+    track.classList.toggle('moving-l', clamped < -10);
+    if(clamped > 0){ fillR.style.opacity = progress * 0.6; fillL.style.opacity = 0; }
+    else           { fillL.style.opacity = progress * 0.6; fillR.style.opacity = 0; }
+    e.stopPropagation();
+  }
+
+  function end(){
+    document.body.style.userSelect = '';
+    document.body.style.webkitUserSelect = '';
+    if(!dragging){ dragging=false; return; }
+    dragging=false;
+    track.classList.remove('moving-r','moving-l');
+    const tw = TRACK_W();
+    const maxDrag = tw/2 - 30;
+    const threshold = maxDrag * 0.65;
+    if(dx > threshold){
+      fillR.style.opacity = '1';
+      thumb.style.transition = 'transform .25s var(--spring)';
+      thumb.style.transform = `translateX(calc(-50% + ${maxDrag+20}px))`;
+      setTimeout(()=>{ srMarkShot(idx,'done'); }, 220);
+    } else if(dx < -threshold){
+      fillL.style.opacity = '1';
+      thumb.style.transition = 'transform .25s var(--spring)';
+      thumb.style.transform = `translateX(calc(-50% - ${maxDrag+20}px))`;
+      setTimeout(()=>{ srMarkShot(idx,'hold'); }, 220);
+    } else {
+      thumb.style.transition = 'transform .35s var(--spring)';
+      thumb.style.transform = 'translateX(-50%)';
+      fillR.style.opacity = '0'; fillL.style.opacity = '0';
+      setTimeout(()=>{ thumb.style.transition=''; }, 350);
+    }
+  }
+
+  track.addEventListener('touchstart', start, {passive:true});
+  track.addEventListener('touchmove',  move,  {passive:false});
+  track.addEventListener('touchend',   end);
+  track.addEventListener('mousedown',  start);
+  document.addEventListener('mousemove', e=>{ if(dragging) move(e); });
+  document.addEventListener('mouseup',   e=>{ if(dragging) end(e); });
+}
+
+/* ── Swipe-up gesture for detail panel ── */
+function initSRDetailGestures(card, idx){
+  if(!card) return;
+  let startY=0, startX=0, swiping=false, swipeDir=null;
+  const getY = e => e.touches ? e.touches[0].clientY : e.clientY;
+  const getX = e => e.touches ? e.touches[0].clientX : e.clientX;
+
+  function onWheel(e){
+    if(_srDetailOpen) return;
+    if(e.deltaY < -30) openSRDetail();
+  }
+
+  function onStart(e){
+    if(e.target.closest('textarea,input,.sr-thumb-track,.sr-detail-panel')) return;
+    startY = getY(e); startX = getX(e);
+    swiping=false; swipeDir=null;
+  }
+  function onMove(e){
+    if(e.target.closest('textarea,input,.sr-thumb-track')) return;
+    if(_srDetailOpen) return;
+    const dy = getY(e)-startY;
+    const dx = Math.abs(getX(e)-startX);
+    if(!swiping && Math.abs(dy)<5 && dx<5) return;
+    if(!swiping){ swipeDir = Math.abs(dy)>dx ? 'v':'h'; swiping=true; }
+    if(swipeDir==='v' && dy < -30){
+      openSRDetail();
+      e.preventDefault();
+    }
+  }
+
+  card.addEventListener('wheel', onWheel, {passive:true});
+  card.addEventListener('touchstart', onStart, {passive:true});
+  card.addEventListener('touchmove', onMove, {passive:false});
+  // Mouse two-finger sim: also allow on mousewheel
+}
+
+// Keep for backward compat
+function initSRCardGestures(card, idx){
+  initSRThumbGestures(card && card.querySelector('#sr-thumb-track'), idx);
+  initSRDetailGestures(card, idx);
+}
+
+/* ══════════════════════════════════════
+   UTILITIES
+══════════════════════════════════════ */
+function escapeHtml(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function fmtMs(ms){
+  const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;
+  return `${pad(h)}:${pad(m)}:${pad(sec)}`;
+}
+function pad(n){return String(n).padStart(2,'0');}
+
+/* ══════════════════════════════════════
+   MULTI-FORMAT PARSER
+══════════════════════════════════════ */
+const FRAMING_TOKENS = new Set([
+  'WS','EWS','XWS','MS','MCU','CU','ECU','XCU','OTS','POV','INSERT',
+  'LS','MLS','BCU','2S','TWO-SHOT','TWO SHOT','AERIAL','DRONE',
+  'WS/MS','MS-MCU','MS/MCU','CU/ECU'
+]);
+
+let _importParsed = [];
+let _importSelected = new Set();
+let _dragSrcIdx = null;
+let _sceneFilter = null; // null = show all, 'N' = filter to scene N
+
+function renderSceneFilterBar(){
+  const bar = document.getElementById('scene-filter-bar');
+  if(!bar) return;
+  // Get unique scene numbers in order
+  const scenes = [...new Set(_importParsed.map(s=>s.scene))];
+  if(scenes.length <= 1){ bar.innerHTML=''; return; }
+  bar.innerHTML =
+    `<div class="scene-filter-chip all-chip${_sceneFilter===null?' active':''}" onclick="setSceneFilter(null)">All</div>` +
+    scenes.map(sc=>
+      `<div class="scene-filter-chip${_sceneFilter===sc?' active':''}" onclick="setSceneFilter('${sc}')">SC.${sc}</div>`
+    ).join('');
+}
+
+function setSceneFilter(scene){
+  _sceneFilter = scene;
+  renderSceneFilterBar();
+  renderImportSelect();
+}
+
+// Select/deselect whole scene
+function selectScene(sceneNum, select){
+  _importParsed.forEach(s=>{
+    if(s.scene === sceneNum){
+      if(select) _importSelected.add(s.id);
+      else _importSelected.delete(s.id);
+    }
+  });
+  renderImportSelect();
+}
+
+function importHandleFile(input){
+  const file = input.files && input.files[0];
+  if(!file) return;
+  const ext = file.name.split('.').pop().toLowerCase();
+  const reader = new FileReader();
+  reader.onload = e => {
+    let text = '';
+    if(ext === 'pdf'){
+      const bytes = new Uint8Array(e.target.result);
+      let raw = '';
+      for(let i=0;i<bytes.length;i++){
+        const c=bytes[i];
+        if(c>=32&&c<127) raw+=String.fromCharCode(c);
+        else if(c===10||c===13) raw+='\n';
+      }
+      const btEt=raw.match(/BT([\s\S]*?)ET/g);
+      if(btEt&&btEt.length>2){
+        text=btEt.map(block=>(block.match(/\(([^)]*)\)/g)||[]).map(s=>s.slice(1,-1)).join(' ')).join('\n').trim();
+      }
+      if(!text||text.length<50) text=raw.replace(/[^\x20-\x7E\n]/g,'').replace(/\n{3,}/g,'\n\n').trim();
+    } else {
+      text = e.target.result;
+    }
+    document.getElementById('import-raw-text').value = text;
+    showToast(`${file.name} loaded`);
+  };
+  if(ext==='pdf') reader.readAsArrayBuffer(file);
+  else reader.readAsText(file);
+  if(input.value !== undefined) input.value='';
+}
+
+function importParseShotlist(){
+  const raw = document.getElementById('import-raw-text').value.trim();
+  const errEl = document.getElementById('import-error');
+  errEl.style.display='none';
+  if(!raw){ errEl.textContent='Paste a shotlist or upload a file.'; errEl.style.display='block'; return; }
+
+  _importParsed=[];
+  const lines=raw.split('\n').map(l=>l.replace(/\r/,'')).filter(l=>l.trim());
+  const firstLine=lines[0].trim();
+  const slashRe=/^(\d+[A-Za-z]?)\/(\d+[A-Za-z]?)\/\s*(.+)$/;
+  const isCSV=firstLine.includes(',')||firstLine.includes('\t');
+  const firstLower=firstLine.toLowerCase();
+  const hasHeader=isCSV&&(firstLower.includes('scene')||firstLower.includes('setup')||firstLower.includes('shot')||firstLower.includes('frame'));
+
+  if(hasHeader) parseCSVWithHeaders(lines);
+  else if(slashRe.test(firstLine)) parseSlashFormat(lines, slashRe);
+  else if(isCSV) parseCSVNoHeaders(lines);
+  else { parseSlashFormat(lines, slashRe); if(!_importParsed.length) parsePlainText(lines); }
+
+  if(!_importParsed.length){
+    errEl.textContent='Could not parse shots. Check the format examples above.';
+    errEl.style.display='block';
+    return;
+  }
+  _importSelected=new Set(_importParsed.map(s=>s.id));
+  _sceneFilter=null;
+  _reviewFromSource='import';
+  document.getElementById('review-title').textContent = `${_importParsed.length} Shots`;
+  showScreen('review');
+  renderImportSelect();
+  initApproveSilder();
+}
+
+function parseSlashFormat(lines, re){
+  lines.forEach((line,i)=>{
+    const t=line.trim();
+    if(/^SCENE\s+\w+$/i.test(t)) return;
+    const m=t.match(re);
+    if(!m) return;
+    const p=parseRestFields(m[3].trim());
+    _importParsed.push(makeShot(i,m[1],m[2],p.framing,p.subject,p.desc));
+  });
+}
+
+function parseCSVWithHeaders(lines){
+  const hdr=splitCSVLine(lines[0].toLowerCase());
+  const idx={
+    scene:findCol(hdr,['scene']),
+    setup:findCol(hdr,['setup','shot#','shot num']),
+    shot:findCol(hdr,['shot']),
+    frame:findCol(hdr,['framing','frame','type','shot type']),
+    subj:findCol(hdr,['subject','subjects','character']),
+    desc:findCol(hdr,['description','desc','note','action'])
+  };
+  lines.slice(1).forEach((line,i)=>{
+    if(!line.trim()) return;
+    const c=splitCSVLine(line);
+    const scene=getCol(c,idx.scene,'');
+    const setup=getCol(c,idx.setup,'')||getCol(c,idx.shot,'');
+    const frame=getCol(c,idx.frame,'');
+    const subj=getCol(c,idx.subj,'');
+    const desc=getCol(c,idx.desc,'');
+    if(!scene&&!subj&&!desc) return;
+    _importParsed.push(makeShot(i,scene,setup,frame?frame.toUpperCase():'',subj,desc));
+  });
+}
+
+function parseCSVNoHeaders(lines){
+  lines.forEach((line,i)=>{
+    if(!line.trim()) return;
+    const c=splitCSVLine(line);
+    if(c.length<3) return;
+    let offset=0;
+    if(/^(true|false|ns|d|rs|0|1)$/i.test(c[0])) offset++;
+    if(/^(ns|d|rs|nd)$/i.test(c[offset])) offset++;
+    const scene=c[offset]||'';
+    const setup=c[offset+1]||'';
+    const frame=c[offset+2]||'';
+    const subj=c[offset+3]||'';
+    const desc=c.slice(offset+4).join(', ');
+    if(!scene) return;
+    _importParsed.push(makeShot(i,scene,setup,frame.toUpperCase(),subj,desc));
+  });
+}
+
+function parsePlainText(lines){
+  lines.forEach((line,i)=>{
+    const t=line.trim();
+    if(!t||/^SCENE\s+/i.test(t)) return;
+    const parts=t.split('\t').map(p=>p.trim()).filter(Boolean);
+    if(parts.length>=4){
+      _importParsed.push(makeShot(i,parts[0],parts[1],parts[2].toUpperCase(),parts[3],parts.slice(4).join(' ')));
+    } else {
+      const sp=t.split(/\s+/);
+      const p=parseRestFields(sp.slice(2).join(' '));
+      _importParsed.push(makeShot(i,sp[0],sp[1],p.framing,p.subject,p.desc));
+    }
+  });
+}
+
+function parseRestFields(rest){
+  const tokens=rest.split(/\s+/);
+  const firstUp=tokens[0].toUpperCase().replace(/[^A-Z0-9\-\/]/g,'');
+  if(FRAMING_TOKENS.has(firstUp)||/^(E?WS|E?MS|[A-Z]CU|OTS|POV)$/i.test(firstUp)){
+    return{framing:firstUp,subject:tokens[1]||'',desc:tokens.slice(2).join(' ')};
+  }
+  return{framing:'',subject:tokens[0]||'',desc:tokens.slice(1).join(' ')};
+}
+
+function makeShot(idx, scene, setup, framing, subject, desc){
+  return{id:Date.now()+idx+Math.random(),scene:String(scene).trim(),shot:String(setup).trim(),framing:String(framing).trim().toUpperCase(),subject:String(subject).trim(),desc:String(desc).trim(),status:'pending',note:'',tags:[]};
+}
+function splitCSVLine(line){
+  const r=[]; let cur='',inQ=false;
+  for(let i=0;i<line.length;i++){
+    const c=line[i];
+    if(c==='"'&&!inQ){inQ=true;continue;}
+    if(c==='"'&&inQ){inQ=false;continue;}
+    if((c===','||c==='\t')&&!inQ){r.push(cur.trim());cur='';continue;}
+    cur+=c;
+  }
+  r.push(cur.trim()); return r;
+}
+function findCol(h,names){for(const n of names){const i=h.findIndex(x=>x.includes(n));if(i>=0)return i;}return-1;}
+function getCol(c,i,def){return(i>=0&&i<c.length)?c[i].trim():def;}
+
+function importSelectAll(){_importParsed.forEach(s=>_importSelected.add(s.id));renderImportSelect();}
+function importSelectNone(){_importSelected.clear();renderImportSelect();}
+
+function renderImportSelect(){
+  const body = document.getElementById('review-body');
+  const countEl = document.getElementById('review-count');
+  const total = _importParsed.length;
+  const sel = _importParsed.filter(s=>_importSelected.has(s.id)).length;
+  countEl.textContent = `${sel} of ${total} selected`;
+
+  renderSceneFilterBar();
+
+  // Filter to active scene
+  const visible = _sceneFilter
+    ? _importParsed.filter(s=>s.scene===_sceneFilter)
+    : _importParsed;
+
+  if(!visible.length){
+    body.innerHTML = `<div style="text-align:center;padding:32px 16px;font-family:var(--ff-mono);font-size:11px;color:var(--text4);">No shots in this scene.</div>`;
+    return;
+  }
+
+  // Group by scene for headers
+  let html = '';
+  let currentScene = null;
+
+  visible.forEach((s, vi)=>{
+    const i = _importParsed.indexOf(s); // real index for reorder ops
+    const on = _importSelected.has(s.id);
+
+    // Scene group header
+    if(s.scene !== currentScene){
+      currentScene = s.scene;
+      const sceneShots = _importParsed.filter(x=>x.scene===currentScene);
+      const sceneSel = sceneShots.filter(x=>_importSelected.has(x.id)).length;
+      const allSel = sceneSel === sceneShots.length;
+      html += `<div style="
+        display:flex;align-items:center;justify-content:space-between;
+        padding:10px 0 6px;border-bottom:1px solid var(--border3);
+        margin-bottom:2px;
+      ">
+        <div style="font-family:var(--ff-mono);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text3);">
+          Scene ${currentScene}
+          <span style="color:var(--text4);font-weight:400;margin-left:6px;">${sceneShots.length} shots</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <span style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:${allSel?'var(--c1-l)':'var(--text3)'};" onclick="selectScene('${currentScene}',true)">Select</span>
+          <span style="font-family:var(--ff-mono);font-size:9px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;color:var(--text4);" onclick="selectScene('${currentScene}',false)">Clear</span>
+        </div>
+      </div>`;
+    }
+
+    html += `<div class="shot-row${on?'':' deselected'}" id="ir-${s.id}">
+      <div class="shot-check${on?' on':''}" onclick="importToggle(${JSON.stringify(s.id)})">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <div class="shot-info" onclick="importToggle(${JSON.stringify(s.id)})">
+        <div class="shot-info-top">
+          <span class="shot-scene">SC.${s.scene}</span>
+          ${s.shot?`<span class="shot-setup">· ${s.shot}</span>`:''}
+          ${s.framing?`<span class="shot-framing">${s.framing}</span>`:''}
+          <span class="shot-subject">${escapeHtml(s.subject||'')}</span>
+        </div>
+        <div class="shot-desc">${escapeHtml(s.desc||'')}</div>
+      </div>
+      <div class="shot-reorder">
+        <div class="reorder-btn${i===0?' off':''}" onclick="importMoveShot(${i},-1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="18 15 12 9 6 15"/></svg>
+        </div>
+        <div class="reorder-btn${i===_importParsed.length-1?' off':''}" onclick="importMoveShot(${i},1)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </div>
+    </div>`;
+  });
+  body.innerHTML = html;
+}
+
+function importToggle(id){
+  if(_importSelected.has(id)) _importSelected.delete(id);
+  else _importSelected.add(id);
+  renderImportSelect();
+}
+
+function importMoveShot(idx, dir){
+  const n=idx+dir;
+  if(n<0||n>=_importParsed.length) return;
+  [_importParsed[idx],_importParsed[n]]=[_importParsed[n],_importParsed[idx]];
+  renderImportSelect();
+  setTimeout(()=>{
+    const el=document.getElementById('ir-'+_importParsed[n].id);
+    if(el) el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  },50);
+}
+
+function importDragStart(e,idx){_dragSrcIdx=idx;e.dataTransfer.effectAllowed='move';}
+function importDragOver(e,idx){
+  e.preventDefault();e.dataTransfer.dropEffect='move';
+  document.querySelectorAll('.shot-row').forEach(el=>el.style.borderTop='');
+  if(_dragSrcIdx!==idx) e.currentTarget.style.borderTop='2px solid var(--c1)';
+}
+function importDragLeave(e){e.currentTarget.style.borderTop='';}
+function importDrop(e,idx){
+  e.preventDefault();
+  document.querySelectorAll('.shot-row').forEach(el=>el.style.borderTop='');
+  if(_dragSrcIdx===null||_dragSrcIdx===idx) return;
+  const moved=_importParsed.splice(_dragSrcIdx,1)[0];
+  _importParsed.splice(idx,0,moved);
+  _dragSrcIdx=null;
+  renderImportSelect();
+}
+
+/* ══════════════════════════════════════
+   HSLIDER ENGINE
+══════════════════════════════════════ */
+function initHSlider(sliderEl, fillEl, thumbEl, onTrigger){
+  if(!sliderEl||!fillEl||!thumbEl) return;
+  let startX=0, trackW=0, active=false, triggered=false;
+  const getX = e => e.touches ? e.touches[0].clientX : e.clientX;
+
+  function start(e){
+    // Only respond to left-button mousedown
+    if(e.button !== undefined && e.button !== 0) return;
+    active=true; triggered=false;
+    startX = getX(e);
+    trackW = sliderEl.querySelector('.hslider-track').getBoundingClientRect().width;
+    sliderEl.classList.add('dragging');
+    // Prevent text selection while dragging
+    document.body.style.userSelect = 'none';
+    document.body.style.webkitUserSelect = 'none';
+    e.preventDefault();
+  }
+
+  function move(e){
+    if(!active) return;
+    e.preventDefault();
+    const deltaX = getX(e) - startX;
+    const progress = Math.max(0, Math.min(1, deltaX / (trackW * 0.72)));
+    fillEl.style.width   = (progress * 100) + '%';
+    fillEl.style.opacity = 0.1 + progress * 0.28;
+    const maxTravel = trackW - 90;
+    thumbEl.style.transform = `translateX(${progress * maxTravel}px)`;
+    if(progress >= 1 && !triggered){
+      triggered = true;
+      if(navigator.vibrate) navigator.vibrate([20]);
+      onTrigger();
+    }
+  }
+
+  function end(){
+    if(!active) return;
+    active = false;
+    document.body.style.userSelect = '';
+    document.body.style.webkitUserSelect = '';
+    sliderEl.classList.remove('dragging');
+    fillEl.style.transition   = 'width .4s var(--spring), opacity .3s';
+    thumbEl.style.transition  = 'transform .4s var(--spring)';
+    fillEl.style.width   = '0';
+    fillEl.style.opacity = '0';
+    thumbEl.style.transform = '';
+    setTimeout(()=>{ fillEl.style.transition=''; thumbEl.style.transition=''; }, 400);
+  }
+
+  // Touch
+  sliderEl.addEventListener('touchstart', start, {passive:false});
+  sliderEl.addEventListener('touchmove',  move,  {passive:false});
+  sliderEl.addEventListener('touchend',   end,   {passive:true});
+
+  // Mouse — attach move/up to document so dragging outside the element works
+  sliderEl.addEventListener('mousedown', start);
+  document.addEventListener('mousemove', e=>{ if(active) move(e); });
+  document.addEventListener('mouseup',   e=>{ if(active) end(e); });
+
+  // Click shortcut (tap thumb without dragging)
+  thumbEl.addEventListener('click', e=>{
+    e.stopPropagation();
+    if(navigator.vibrate) navigator.vibrate([20]);
+    onTrigger();
+  });
+}
+
+/* ══════════════════════════════════════
+   INIT
+══════════════════════════════════════ */
+/* ══════════════════════════════════════
+   SETTINGS SYSTEM
+══════════════════════════════════════ */
+const PREFS_KEY = '343set2_prefs';
+
+const DEFAULT_PREFS = {
+  dark:       false,
+  condensed:  false,
+  font:       'sys',
+  accent1:    { h:22,  s:100, l:52 },
+  accent2:    { h:168, s:65,  l:50 }
+};
+
+const ACCENT1_PRESETS = [
+  { h:22,  s:100, l:52,  name:'Orange'  },
+  { h:0,   s:90,  l:56,  name:'Red'     },
+  { h:340, s:85,  l:55,  name:'Pink'    },
+  { h:45,  s:100, l:50,  name:'Yellow'  },
+  { h:210, s:100, l:55,  name:'Blue'    },
+  { h:258, s:80,  l:58,  name:'Purple'  },
+  { h:142, s:70,  l:42,  name:'Green'   },
+  { h:0,   s:0,   l:55,  name:'Gray'    },
+];
+const ACCENT2_PRESETS = [
+  { h:168, s:65,  l:50,  name:'Teal'    },
+  { h:200, s:80,  l:52,  name:'Cyan'    },
+  { h:142, s:70,  l:44,  name:'Green'   },
+  { h:258, s:80,  l:60,  name:'Violet'  },
+  { h:45,  s:100, l:50,  name:'Amber'   },
+  { h:22,  s:100, l:52,  name:'Orange'  },
+  { h:330, s:80,  l:58,  name:'Rose'    },
+  { h:0,   s:0,   l:60,  name:'Silver'  },
+];
+
+const FONT_STACKS = {
+  sys:   '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, sans-serif',
+  light: '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif',
+  serif: '"New York", "Georgia", "Times New Roman", serif',
+  mono:  '"SF Mono", ui-monospace, "Menlo", "Courier New", monospace'
+};
+const FONT_WEIGHTS = { sys:'500', light:'300', serif:'500', mono:'500' };
+
+let _prefs = loadPrefs();
+
+function loadPrefs(){
+  try{
+    const d = localStorage.getItem(PREFS_KEY);
+    if(d) return Object.assign({...DEFAULT_PREFS}, JSON.parse(d));
+  }catch(e){}
+  return {...DEFAULT_PREFS};
+}
+function savePrefs(){ try{ localStorage.setItem(PREFS_KEY, JSON.stringify(_prefs)); }catch(e){} }
+
+function applyPrefs(){
+  const root = document.documentElement;
+  // Theme
+  root.setAttribute('data-theme', _prefs.dark ? 'dark' : 'light');
+  // Condensed
+  document.body.classList.toggle('condensed', !!_prefs.condensed);
+  // Font
+  const stack = FONT_STACKS[_prefs.font] || FONT_STACKS.sys;
+  const wt    = FONT_WEIGHTS[_prefs.font] || '500';
+  root.style.setProperty('--ff-body',  stack);
+  root.style.setProperty('--ff-disp',  stack);
+  root.style.setProperty('--base-font-weight', wt);
+  // Accent 1
+  const a1 = _prefs.accent1;
+  root.style.setProperty('--acc1-h', a1.h);
+  root.style.setProperty('--acc1-s', a1.s+'%');
+  root.style.setProperty('--acc1-l', a1.l+'%');
+  // Accent 2
+  const a2 = _prefs.accent2;
+  root.style.setProperty('--acc2-h', a2.h);
+  root.style.setProperty('--acc2-s', a2.s+'%');
+  root.style.setProperty('--acc2-l', a2.l+'%');
+  // Rebuild RGB fallbacks for glow effects
+  const rgb1 = hslToRgb(a1.h,a1.s,a1.l);
+  const rgb2 = hslToRgb(a2.h,a2.s,a2.l);
+  root.style.setProperty('--c1-rgb', rgb1);
+  root.style.setProperty('--c2-rgb', rgb2);
+}
+
+function hslToRgb(h,s,l){
+  s/=100; l/=100;
+  const k = n => (n+h/30) % 12;
+  const a = s * Math.min(l, 1-l);
+  const f = n => Math.round((l - a * Math.max(-1, Math.min(k(n)-3, 9-k(n), 1)))*255);
+  return `${f(0)},${f(8)},${f(4)}`;
+}
+
+function openSettings(){
+  // Update toggle states
+  document.getElementById('toggle-dark').classList.toggle('on', !!_prefs.dark);
+  document.getElementById('toggle-condensed').classList.toggle('on', !!_prefs.condensed);
+  // Font options
+  document.querySelectorAll('.font-opt').forEach(el=>{
+    el.classList.toggle('on', el.dataset.font === _prefs.font);
+  });
+  updateFontPreview();
+  // Accent swatches
+  renderAccentSwatches();
+  document.getElementById('settings-sheet').classList.add('show');
+  document.getElementById('settings-overlay').classList.add('show');
+}
+
+function closeSettings(){
+  document.getElementById('settings-sheet').classList.remove('show');
+  document.getElementById('settings-overlay').classList.remove('show');
+}
+
+function toggleDark(){
+  _prefs.dark = !_prefs.dark;
+  document.getElementById('toggle-dark').classList.toggle('on', _prefs.dark);
+  savePrefs(); applyPrefs();
+}
+
+function toggleCondensed(){
+  _prefs.condensed = !_prefs.condensed;
+  document.getElementById('toggle-condensed').classList.toggle('on', _prefs.condensed);
+  savePrefs(); applyPrefs();
+}
+
+function setFont(key){
+  _prefs.font = key;
+  document.querySelectorAll('.font-opt').forEach(el=>{
+    el.classList.toggle('on', el.dataset.font === key);
+  });
+  savePrefs(); applyPrefs(); updateFontPreview();
+}
+
+function updateFontPreview(){
+  const el = document.getElementById('font-preview');
+  if(!el) return;
+  el.style.fontFamily = FONT_STACKS[_prefs.font] || FONT_STACKS.sys;
+  el.style.fontWeight = _prefs.font === 'light' ? '300' : '600';
+}
+
+function renderAccentSwatches(){
+  const c1El = document.getElementById('accent1-swatches');
+  const c2El = document.getElementById('accent2-swatches');
+  if(!c1El||!c2El) return;
+  c1El.innerHTML = ACCENT1_PRESETS.map((p,i)=>{
+    const sel = _prefs.accent1.h===p.h && _prefs.accent1.s===p.s;
+    const col = `hsl(${p.h},${p.s}%,${p.l}%)`;
+    return `<div class="color-swatch${sel?' selected':''}" style="background:${col};color:${col};" onclick="setAccent1(${i})" title="${p.name}"></div>`;
+  }).join('');
+  c2El.innerHTML = ACCENT2_PRESETS.map((p,i)=>{
+    const sel = _prefs.accent2.h===p.h && _prefs.accent2.s===p.s;
+    const col = `hsl(${p.h},${p.s}%,${p.l}%)`;
+    return `<div class="color-swatch${sel?' selected':''}" style="background:${col};color:${col};" onclick="setAccent2(${i})" title="${p.name}"></div>`;
+  }).join('');
+}
+
+function setAccent1(idx){
+  _prefs.accent1 = {...ACCENT1_PRESETS[idx]};
+  savePrefs(); applyPrefs(); renderAccentSwatches();
+}
+function setAccent2(idx){
+  _prefs.accent2 = {...ACCENT2_PRESETS[idx]};
+  savePrefs(); applyPrefs(); renderAccentSwatches();
+}
+
+/* ── Export ── */
+function exportPDF(){
+  const shots = S.shotlist;
+  if(!shots || !shots.length){ showToast('No shots to export'); return; }
+  const done  = shots.filter(s=>s.status==='done').length;
+  const hold  = shots.filter(s=>s.status==='hold').length;
+  const pct   = Math.round(done/shots.length*100);
+  const rows  = shots.map(s=>`
+    <tr class="${s.status}">
+      <td class="sc">SC.${s.scene}</td>
+      <td class="sh">${s.shot}</td>
+      <td class="fr">${s.framing||''}</td>
+      <td class="subj">${s.subject||''}</td>
+      <td class="desc">${s.desc||''}</td>
+      <td class="stat ${s.status}">${s.status==='done'?'✓':s.status==='hold'?'⏸':'—'}</td>
+    </tr>`).join('');
+  const html = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>343Set — Shoot Day</title>
+  <style>
+    body{font-family:-apple-system,Helvetica,sans-serif;font-size:12px;color:#000;margin:0;padding:32px;}
+    h1{font-size:28px;font-weight:700;margin:0 0 4px;}
+    .meta{font-size:11px;color:#666;margin-bottom:20px;}
+    .summary{display:flex;gap:24px;background:#f5f5f7;border-radius:12px;padding:16px;margin-bottom:20px;}
+    .sum-item{text-align:center;}
+    .sum-num{font-size:24px;font-weight:700;margin-bottom:2px;}
+    .sum-label{font-size:10px;color:#888;text-transform:uppercase;letter-spacing:1px;}
+    .sum-num.done{color:#34C759;}.sum-num.hold{color:#FF9500;}.sum-num.left{color:#636366;}
+    table{width:100%;border-collapse:collapse;}
+    th{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:#888;text-align:left;padding:6px 8px;border-bottom:1.5px solid #e0e0e0;}
+    td{padding:7px 8px;border-bottom:.5px solid #ebebeb;vertical-align:top;}
+    td.sc{font-weight:700;color:#FF7A45;font-size:11px;white-space:nowrap;}
+    td.sh{font-weight:600;color:#2FCDB6;white-space:nowrap;}
+    td.fr{font-family:monospace;font-size:10px;background:#f5f5f7;border-radius:3px;padding:2px 5px;}
+    td.subj{font-weight:600;}
+    td.stat{text-align:center;font-weight:700;}
+    td.stat.done{color:#34C759;}td.stat.hold{color:#FF9500;}
+    tr.done td{opacity:.55;}
+    @media print{body{padding:20px;}}
+  </style></head><body onload="window.print()">
+  <h1>343Set — Shoot Day</h1>
+  <div class="meta">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})} &nbsp;·&nbsp; ${shots.length} shots total</div>
+  <div class="summary">
+    <div class="sum-item"><div class="sum-num done">${done}</div><div class="sum-label">Done</div></div>
+    <div class="sum-item"><div class="sum-num hold">${hold}</div><div class="sum-label">On Hold</div></div>
+    <div class="sum-item"><div class="sum-num left">${shots.length-done-hold}</div><div class="sum-label">Remaining</div></div>
+    <div class="sum-item"><div class="sum-num" style="color:#FF7A45;">${pct}%</div><div class="sum-label">Complete</div></div>
+  </div>
+  <table><thead><tr><th>Scene</th><th>Shot</th><th>Frame</th><th>Subject</th><th>Description</th><th>Status</th></tr></thead>
+  <tbody>${rows}</tbody></table>
+  </body></html>`;
+  const w = window.open('','_blank');
+  if(w){ w.document.write(html); w.document.close(); }
+  else showToast('Allow popups to export PDF');
+  closeSettings();
+}
+
+function exportSetFile(){
+  const data = JSON.stringify({_343set:true, version:2, exported:new Date().toISOString(), state:S}, null, 2);
+  const blob = new Blob([data], {type:'application/json'});
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href = url;
+  a.download = `343set_${new Date().toISOString().slice(0,10)}.343set`;
+  document.body.appendChild(a); a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  showToast('Shoot day exported');
+  closeSettings();
+}
+
+function init(){
+  applyPrefs();
+  // Wire blank state sliders
+  initHSlider(
+    document.getElementById('sl-import'),
+    document.getElementById('sl-import-fill'),
+    document.getElementById('sl-import-thumb'),
+    () => openImport()
+  );
+  initHSlider(
+    document.getElementById('sl-guerilla'),
+    document.getElementById('sl-guerilla-fill'),
+    document.getElementById('sl-guerilla-thumb'),
+    () => openGuerilla()
+  );
+
+  // Restore state
+  if(S.approved && S.shotlist && S.shotlist.length){
+    showScreen('dashboard');
+    renderDashboard();
+  } else if(S.guerillaDraft && S.guerillaDraft.length){
+    openGuerilla();
+  } else {
+    showScreen('blank');
+  }
+}
+
+init();
+</script>
+</body>
+</html>
